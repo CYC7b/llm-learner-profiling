@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "environment": "/scr/user/caoyichen/apps/vllm028-cu129/venv",
+  "preparation_root": "/scr/user/caoyichen/unified_runtime_20261005",
+  "cuda_home": "/scr/user/caoyichen/apps/cuda-12.9.1-minimal",
+  "python_source": "/scr/user/caoyichen/apps/vllm/venv/bin/python",
+  "uv": "/home/user/caoyichen/.local/bin/uv",
+  "vllm_wheel": "https://github.com/vllm-project/vllm/releases/download/v0.28.0/vllm-0.28.0%2Bcu129-cp38-abi3-manylinux_2_28_x86_64.whl",
+  "torchcodec_wheel": "https://download.pytorch.org/whl/cu129/torchcodec-0.16.0%2Bcu129-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=615f5faf603edcbb1a142fe49946bf163de229845b8ad462f4925beb5b02a7e5",
+  "pins": {
+    "vllm": "0.28.0+cu129",
+    "torch": "2.13.0+cu129",
+    "torchcodec": "0.16.0+cu129",
+    "transformers": "5.15.0",
+    "compressed-tensors": "0.17.0",
+    "flashinfer-python": "0.6.16.post3",
+    "triton": "3.7.1",
+    "xgrammar": "0.2.8",
+    "jsonschema": "4.26.0",
+    "gguf": "0.19.0"
+  },
+  "gguf": {
+    "repository": "https://github.com/vllm-project/vllm-gguf-plugin.git",
+    "commit": "e2b8ad532b8b5ea175100202c30430c1d2b5e6a8",
+    "local_version_suffix": "cu129.sm80.e2b8ad5",
+    "expected_version": "0.0.5+cu129.sm80.e2b8ad5",
+    "cuda_arch_list": "8.0",
+    "max_jobs": 2
+  },
+  "compute_dtype": "bfloat16",
+  "kv_cache_dtype": "fp8_e5m2",
+  "gpu_target": "A100 SM80",
+  "tensor_parallel_size": 1,
+  "scope": "Independent environment and preflight preparation; GPU inference and 128K capacity require separate validation."
+}

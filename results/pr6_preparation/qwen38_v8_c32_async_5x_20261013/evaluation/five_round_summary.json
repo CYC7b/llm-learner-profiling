@@ -1,0 +1,9267 @@
+{
+  "model_label": "Qwen3.8-27B AWQ INT4",
+  "preparation_dir": "results/pr6_preparation/qwen38_v8_c32_async_5x_20261013",
+  "run_id": "qwen38_awq_gold100_v8_c32_async_5x_20261013",
+  "slurm_job_id": 485789,
+  "repeats": 5,
+  "condition": "dynamic_llm",
+  "population_per_repeat": {
+    "conditions": [
+      "dynamic_llm"
+    ],
+    "gold_identified": {
+      "W1": {
+        "dynamic_llm": 74
+      },
+      "W2": {
+        "dynamic_llm": 99
+      },
+      "all": {
+        "dynamic_llm": 173
+      }
+    },
+    "sequences": 100,
+    "slots": 200,
+    "source": "frozen_sequence_manifest",
+    "timepoints": {
+      "W1": 100,
+      "W2": 100,
+      "all": 200
+    }
+  },
+  "bootstrap_per_repeat": {
+    "cluster_unit": "student_sequence",
+    "generator": "PCG64",
+    "method": "linear",
+    "minimum_valid": 9500,
+    "numpy_version": "2.3.5",
+    "repeats": 10000,
+    "seed": 20260911,
+    "shared_across_conditions": true
+  },
+  "generation": {
+    "complete": true,
+    "engine_shutdown": true,
+    "engine_initializations": 1,
+    "engine_setup_seconds": 543.2141067469493,
+    "generation_wall_seconds": 23887.817843683995,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "rounds_terminal_status": [
+      {
+        "success": 200
+      },
+      {
+        "success": 200
+      },
+      {
+        "success": 200
+      },
+      {
+        "success": 200
+      },
+      {
+        "success": 200
+      }
+    ]
+  },
+  "validation_buckets_per_repeat": [
+    {
+      "evaluable": 200
+    },
+    {
+      "evaluable": 200
+    },
+    {
+      "evaluable": 200
+    },
+    {
+      "evaluable": 200
+    },
+    {
+      "evaluable": 200
+    }
+  ],
+  "validation_fault_codes_per_repeat": [
+    {},
+    {},
+    {},
+    {},
+    {}
+  ],
+  "metrics": {
+    "W1.dependency_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W1.engagement.conditional.exact": {
+      "per_repeat": [
+        0.93,
+        0.93,
+        0.92,
+        0.92,
+        0.93
+      ],
+      "per_repeat_ci95": [
+        [
+          0.88,
+          0.98
+        ],
+        [
+          0.88,
+          0.98
+        ],
+        [
+          0.86,
+          0.97
+        ],
+        [
+          0.86,
+          0.97
+        ],
+        [
+          0.88,
+          0.97
+        ]
+      ],
+      "mean": 0.926,
+      "sd": 0.005477225575051666,
+      "min": 0.92,
+      "max": 0.93,
+      "pooled_numerator": 463.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.926
+    },
+    "W1.engagement.end_to_end.exact": {
+      "per_repeat": [
+        0.93,
+        0.93,
+        0.92,
+        0.92,
+        0.93
+      ],
+      "per_repeat_ci95": [
+        [
+          0.88,
+          0.98
+        ],
+        [
+          0.88,
+          0.98
+        ],
+        [
+          0.86,
+          0.97
+        ],
+        [
+          0.86,
+          0.97
+        ],
+        [
+          0.88,
+          0.97
+        ]
+      ],
+      "mean": 0.926,
+      "sd": 0.005477225575051666,
+      "min": 0.92,
+      "max": 0.93,
+      "pooled_numerator": 463.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.926
+    },
+    "W1.engagement.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "W1.engagement.ordinal_distance": {
+      "per_repeat": [
+        0.07954545454545454,
+        0.07954545454545454,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.07954545454545454
+      ],
+      "per_repeat_ci95": [
+        [
+          0.024096385542168676,
+          0.13978494623655913
+        ],
+        [
+          0.024096385542168676,
+          0.14130434782608695
+        ],
+        [
+          0.034482758620689655,
+          0.15384615384615385
+        ],
+        [
+          0.034482758620689655,
+          0.15555555555555556
+        ],
+        [
+          0.031914893617021274,
+          0.13953488372093023
+        ]
+      ],
+      "mean": 0.08409090909090909,
+      "sd": 0.006224119971649617,
+      "min": 0.07954545454545454,
+      "max": 0.09090909090909091,
+      "pooled_numerator": 37.0,
+      "pooled_denominator": 440.0,
+      "pooled_rate": 0.08409090909090909
+    },
+    "W1.engagement.semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W1.global_semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W1.knowledge_weakness.conditional.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "W1.knowledge_weakness.end_to_end.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "W1.knowledge_weakness.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "W1.knowledge_weakness.semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W1.kw.canonical.conditional.f1": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 2554.0,
+      "pooled_denominator": 2560.0,
+      "pooled_rate": 0.99765625
+    },
+    "W1.kw.canonical.conditional.precision": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.99765625
+    },
+    "W1.kw.canonical.conditional.recall": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.99765625
+    },
+    "W1.kw.canonical.end_to_end.f1": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 2554.0,
+      "pooled_denominator": 2560.0,
+      "pooled_rate": 0.99765625
+    },
+    "W1.kw.canonical.end_to_end.precision": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.99765625
+    },
+    "W1.kw.canonical.end_to_end.recall": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.99765625
+    },
+    "W1.kw.chapter.conditional.f1": {
+      "per_repeat": [
+        0.99609375,
+        0.9941291585127201,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9844787635482227,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9980445817025441,
+      "sd": 0.002766191661885463,
+      "min": 0.9941291585127201,
+      "max": 1.0,
+      "pooled_numerator": 2554.0,
+      "pooled_denominator": 2559.0,
+      "pooled_rate": 0.9980461117624072
+    },
+    "W1.kw.chapter.conditional.precision": {
+      "per_repeat": [
+        0.99609375,
+        0.996078431372549,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.987012987012987,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9984344362745098,
+      "sd": 0.0021437432605989687,
+      "min": 0.996078431372549,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1279.0,
+      "pooled_rate": 0.9984362783424551
+    },
+    "W1.kw.chapter.conditional.recall": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.99765625
+    },
+    "W1.kw.chapter.end_to_end.f1": {
+      "per_repeat": [
+        0.99609375,
+        0.9941291585127201,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9844787635482227,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9980445817025441,
+      "sd": 0.002766191661885463,
+      "min": 0.9941291585127201,
+      "max": 1.0,
+      "pooled_numerator": 2554.0,
+      "pooled_denominator": 2559.0,
+      "pooled_rate": 0.9980461117624072
+    },
+    "W1.kw.chapter.end_to_end.precision": {
+      "per_repeat": [
+        0.99609375,
+        0.996078431372549,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.987012987012987,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9984344362745098,
+      "sd": 0.0021437432605989687,
+      "min": 0.996078431372549,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1279.0,
+      "pooled_rate": 0.9984362783424551
+    },
+    "W1.kw.chapter.end_to_end.recall": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.99765625
+    },
+    "W1.kw.chapter_projection.conditional.f1": {
+      "per_repeat": [
+        0.99609375,
+        0.99609375,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9984375,
+      "sd": 0.002139541240254555,
+      "min": 0.99609375,
+      "max": 1.0,
+      "pooled_numerator": 2556.0,
+      "pooled_denominator": 2560.0,
+      "pooled_rate": 0.9984375
+    },
+    "W1.kw.chapter_projection.conditional.precision": {
+      "per_repeat": [
+        0.99609375,
+        0.99609375,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9984375,
+      "sd": 0.002139541240254555,
+      "min": 0.99609375,
+      "max": 1.0,
+      "pooled_numerator": 1278.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.9984375
+    },
+    "W1.kw.chapter_projection.conditional.recall": {
+      "per_repeat": [
+        0.99609375,
+        0.99609375,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9984375,
+      "sd": 0.002139541240254555,
+      "min": 0.99609375,
+      "max": 1.0,
+      "pooled_numerator": 1278.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.9984375
+    },
+    "W1.kw.chapter_projection.end_to_end.f1": {
+      "per_repeat": [
+        0.99609375,
+        0.99609375,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9984375,
+      "sd": 0.002139541240254555,
+      "min": 0.99609375,
+      "max": 1.0,
+      "pooled_numerator": 2556.0,
+      "pooled_denominator": 2560.0,
+      "pooled_rate": 0.9984375
+    },
+    "W1.kw.chapter_projection.end_to_end.precision": {
+      "per_repeat": [
+        0.99609375,
+        0.99609375,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9984375,
+      "sd": 0.002139541240254555,
+      "min": 0.99609375,
+      "max": 1.0,
+      "pooled_numerator": 1278.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.9984375
+    },
+    "W1.kw.chapter_projection.end_to_end.recall": {
+      "per_repeat": [
+        0.99609375,
+        0.99609375,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9984375,
+      "sd": 0.002139541240254555,
+      "min": 0.99609375,
+      "max": 1.0,
+      "pooled_numerator": 1278.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.9984375
+    },
+    "W1.kw.concept.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1.0,
+      "pooled_rate": 0.0
+    },
+    "W1.kw.concept.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1.0,
+      "pooled_rate": 0.0
+    },
+    "W1.kw.concept.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W1.kw.concept.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1.0,
+      "pooled_rate": 0.0
+    },
+    "W1.kw.concept.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1.0,
+      "pooled_rate": 0.0
+    },
+    "W1.kw.concept.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W1.kw.conditional.identified_jaccard": {
+      "per_repeat": [
+        0.9972972972972972,
+        0.991891891891892,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9911764705882353,
+          1.0
+        ],
+        [
+          0.978082191780822,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9978378378378379,
+      "sd": 0.0035238931920014,
+      "min": 0.991891891891892,
+      "max": 1.0,
+      "pooled_numerator": 369.2,
+      "pooled_denominator": 370.0,
+      "pooled_rate": 0.9978378378378379
+    },
+    "W1.kw.conditional.joint_exact": {
+      "per_repeat": [
+        0.99,
+        0.98,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.95,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.994,
+      "sd": 0.008944271909999166,
+      "min": 0.98,
+      "max": 1.0,
+      "pooled_numerator": 497.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.994
+    },
+    "W1.kw.end_to_end.identified_jaccard": {
+      "per_repeat": [
+        0.9972972972972972,
+        0.991891891891892,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9911764705882353,
+          1.0
+        ],
+        [
+          0.978082191780822,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9978378378378379,
+      "sd": 0.0035238931920014,
+      "min": 0.991891891891892,
+      "max": 1.0,
+      "pooled_numerator": 369.2,
+      "pooled_denominator": 370.0,
+      "pooled_rate": 0.9978378378378379
+    },
+    "W1.kw.end_to_end.joint_exact": {
+      "per_repeat": [
+        0.99,
+        0.98,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.95,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.994,
+      "sd": 0.008944271909999166,
+      "min": 0.98,
+      "max": 1.0,
+      "pooled_numerator": 497.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.994
+    },
+    "W1.kw.fine_grained.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1.0,
+      "pooled_rate": 0.0
+    },
+    "W1.kw.fine_grained.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1.0,
+      "pooled_rate": 0.0
+    },
+    "W1.kw.fine_grained.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W1.kw.fine_grained.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1.0,
+      "pooled_rate": 0.0
+    },
+    "W1.kw.fine_grained.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1.0,
+      "pooled_rate": 0.0
+    },
+    "W1.kw.fine_grained.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W1.kw.skill_cluster.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W1.kw.skill_cluster.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W1.kw.skill_cluster.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W1.kw.skill_cluster.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W1.kw.skill_cluster.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W1.kw.skill_cluster.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W1.kw_status.conditional.macro_f1": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 740.0,
+      "pooled_denominator": 740.0,
+      "pooled_rate": 1.0
+    },
+    "W1.kw_status.end_to_end.macro_f1": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 740.0,
+      "pooled_denominator": 740.0,
+      "pooled_rate": 1.0
+    },
+    "W1.mastery.conditional.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        0.99,
+        0.99,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.996,
+      "sd": 0.005477225575051666,
+      "min": 0.99,
+      "max": 1.0,
+      "pooled_numerator": 498.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.996
+    },
+    "W1.mastery.end_to_end.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        0.99,
+        0.99,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.996,
+      "sd": 0.005477225575051666,
+      "min": 0.99,
+      "max": 1.0,
+      "pooled_numerator": 498.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.996
+    },
+    "W1.mastery.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "W1.mastery.ordinal_distance": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.013157894736842105,
+        0.013157894736842105,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.04225352112676056
+        ],
+        [
+          0.0,
+          0.04225352112676056
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.005263157894736842,
+      "sd": 0.007206875756646922,
+      "min": 0.0,
+      "max": 0.013157894736842105,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 380.0,
+      "pooled_rate": 0.005263157894736842
+    },
+    "W1.mastery.semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W1.parse_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W1.runtime_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W1.schema_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W1.source_gap_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W2.dependency_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W2.engagement.conditional.exact": {
+      "per_repeat": [
+        0.96,
+        0.98,
+        0.98,
+        0.96,
+        0.98
+      ],
+      "per_repeat_ci95": [
+        [
+          0.92,
+          0.99
+        ],
+        [
+          0.95,
+          1.0
+        ],
+        [
+          0.95,
+          1.0
+        ],
+        [
+          0.92,
+          0.99
+        ],
+        [
+          0.95,
+          1.0
+        ]
+      ],
+      "mean": 0.972,
+      "sd": 0.010954451150103331,
+      "min": 0.96,
+      "max": 0.98,
+      "pooled_numerator": 486.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.972
+    },
+    "W2.engagement.end_to_end.exact": {
+      "per_repeat": [
+        0.96,
+        0.98,
+        0.98,
+        0.96,
+        0.98
+      ],
+      "per_repeat_ci95": [
+        [
+          0.92,
+          0.99
+        ],
+        [
+          0.95,
+          1.0
+        ],
+        [
+          0.95,
+          1.0
+        ],
+        [
+          0.92,
+          0.99
+        ],
+        [
+          0.95,
+          1.0
+        ]
+      ],
+      "mean": 0.972,
+      "sd": 0.010954451150103331,
+      "min": 0.96,
+      "max": 0.98,
+      "pooled_numerator": 486.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.972
+    },
+    "W2.engagement.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "W2.engagement.ordinal_distance": {
+      "per_repeat": [
+        0.046511627906976744,
+        0.023255813953488372,
+        0.023255813953488372,
+        0.046511627906976744,
+        0.023255813953488372
+      ],
+      "per_repeat_ci95": [
+        [
+          0.011111111111111112,
+          0.0963855421686747
+        ],
+        [
+          0.0,
+          0.058823529411764705
+        ],
+        [
+          0.0,
+          0.05952380952380952
+        ],
+        [
+          0.01098901098901099,
+          0.09523809523809523
+        ],
+        [
+          0.0,
+          0.05952380952380952
+        ]
+      ],
+      "mean": 0.03255813953488372,
+      "sd": 0.01273773389546898,
+      "min": 0.023255813953488372,
+      "max": 0.046511627906976744,
+      "pooled_numerator": 14.0,
+      "pooled_denominator": 430.0,
+      "pooled_rate": 0.03255813953488372
+    },
+    "W2.engagement.semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W2.global_semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W2.knowledge_weakness.conditional.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "W2.knowledge_weakness.end_to_end.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "W2.knowledge_weakness.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "W2.knowledge_weakness.semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W2.kw.canonical.conditional.f1": {
+      "per_repeat": [
+        0.9930675909878682,
+        0.9913344887348353,
+        0.9982668977469671,
+        0.9948006932409013,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9853556485355649,
+          0.9984351159037559
+        ],
+        [
+          0.9826923076923076,
+          0.9982238010657194
+        ],
+        [
+          0.994140625,
+          1.0
+        ],
+        [
+          0.9878472222222222,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9954939341421144,
+      "sd": 0.0035938373229337677,
+      "min": 0.9913344887348353,
+      "max": 1.0,
+      "pooled_numerator": 5744.0,
+      "pooled_denominator": 5770.0,
+      "pooled_rate": 0.9954939341421144
+    },
+    "W2.kw.canonical.conditional.precision": {
+      "per_repeat": [
+        0.9930675909878682,
+        0.9913344887348353,
+        0.9982668977469671,
+        0.9948006932409013,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9853556485355649,
+          0.9984351159037559
+        ],
+        [
+          0.9826923076923076,
+          0.9982238010657194
+        ],
+        [
+          0.994140625,
+          1.0
+        ],
+        [
+          0.9878472222222222,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9954939341421144,
+      "sd": 0.0035938373229337677,
+      "min": 0.9913344887348353,
+      "max": 1.0,
+      "pooled_numerator": 2872.0,
+      "pooled_denominator": 2885.0,
+      "pooled_rate": 0.9954939341421144
+    },
+    "W2.kw.canonical.conditional.recall": {
+      "per_repeat": [
+        0.9930675909878682,
+        0.9913344887348353,
+        0.9982668977469671,
+        0.9948006932409013,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9853556485355649,
+          0.9984351159037559
+        ],
+        [
+          0.9826923076923076,
+          0.9982238010657194
+        ],
+        [
+          0.994140625,
+          1.0
+        ],
+        [
+          0.9878472222222222,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9954939341421144,
+      "sd": 0.0035938373229337677,
+      "min": 0.9913344887348353,
+      "max": 1.0,
+      "pooled_numerator": 2872.0,
+      "pooled_denominator": 2885.0,
+      "pooled_rate": 0.9954939341421144
+    },
+    "W2.kw.canonical.end_to_end.f1": {
+      "per_repeat": [
+        0.9930675909878682,
+        0.9913344887348353,
+        0.9982668977469671,
+        0.9948006932409013,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9853556485355649,
+          0.9984351159037559
+        ],
+        [
+          0.9826923076923076,
+          0.9982238010657194
+        ],
+        [
+          0.994140625,
+          1.0
+        ],
+        [
+          0.9878472222222222,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9954939341421144,
+      "sd": 0.0035938373229337677,
+      "min": 0.9913344887348353,
+      "max": 1.0,
+      "pooled_numerator": 5744.0,
+      "pooled_denominator": 5770.0,
+      "pooled_rate": 0.9954939341421144
+    },
+    "W2.kw.canonical.end_to_end.precision": {
+      "per_repeat": [
+        0.9930675909878682,
+        0.9913344887348353,
+        0.9982668977469671,
+        0.9948006932409013,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9853556485355649,
+          0.9984351159037559
+        ],
+        [
+          0.9826923076923076,
+          0.9982238010657194
+        ],
+        [
+          0.994140625,
+          1.0
+        ],
+        [
+          0.9878472222222222,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9954939341421144,
+      "sd": 0.0035938373229337677,
+      "min": 0.9913344887348353,
+      "max": 1.0,
+      "pooled_numerator": 2872.0,
+      "pooled_denominator": 2885.0,
+      "pooled_rate": 0.9954939341421144
+    },
+    "W2.kw.canonical.end_to_end.recall": {
+      "per_repeat": [
+        0.9930675909878682,
+        0.9913344887348353,
+        0.9982668977469671,
+        0.9948006932409013,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9853556485355649,
+          0.9984351159037559
+        ],
+        [
+          0.9826923076923076,
+          0.9982238010657194
+        ],
+        [
+          0.994140625,
+          1.0
+        ],
+        [
+          0.9878472222222222,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9954939341421144,
+      "sd": 0.0035938373229337677,
+      "min": 0.9913344887348353,
+      "max": 1.0,
+      "pooled_numerator": 2872.0,
+      "pooled_denominator": 2885.0,
+      "pooled_rate": 0.9954939341421144
+    },
+    "W2.kw.chapter.conditional.f1": {
+      "per_repeat": [
+        0.9956559513466551,
+        0.9947826086956522,
+        0.9991311902693311,
+        0.9973935708079931,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9904595784522647,
+          0.999203187250996
+        ],
+        [
+          0.9892086330935251,
+          0.9990800367985281
+        ],
+        [
+          0.9970559010609898,
+          1.0
+        ],
+        [
+          0.993886462882096,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9973926642239263,
+      "sd": 0.0022163728793003963,
+      "min": 0.9947826086956522,
+      "max": 1.0,
+      "pooled_numerator": 5740.0,
+      "pooled_denominator": 5755.0,
+      "pooled_rate": 0.9973935708079931
+    },
+    "W2.kw.chapter.conditional.precision": {
+      "per_repeat": [
+        0.9965217391304347,
+        0.9965156794425087,
+        1.0,
+        0.9982608695652174,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9907407407407407,
+          1.0
+        ],
+        [
+          0.9907403112760256,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.9941520467836257,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9982596576276321,
+      "sd": 0.0017406468070804806,
+      "min": 0.9965156794425087,
+      "max": 1.0,
+      "pooled_numerator": 2870.0,
+      "pooled_denominator": 2875.0,
+      "pooled_rate": 0.9982608695652174
+    },
+    "W2.kw.chapter.conditional.recall": {
+      "per_repeat": [
+        0.9947916666666666,
+        0.9930555555555556,
+        0.9982638888888888,
+        0.9965277777777778,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9880544375399427,
+          1.0
+        ],
+        [
+          0.985239852398524,
+          0.998468606431853
+        ],
+        [
+          0.9941290866717817,
+          1.0
+        ],
+        [
+          0.990892116389454,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9965277777777778,
+      "sd": 0.002745032691118375,
+      "min": 0.9930555555555556,
+      "max": 1.0,
+      "pooled_numerator": 2870.0,
+      "pooled_denominator": 2880.0,
+      "pooled_rate": 0.9965277777777778
+    },
+    "W2.kw.chapter.end_to_end.f1": {
+      "per_repeat": [
+        0.9956559513466551,
+        0.9947826086956522,
+        0.9991311902693311,
+        0.9973935708079931,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9904595784522647,
+          0.999203187250996
+        ],
+        [
+          0.9892086330935251,
+          0.9990800367985281
+        ],
+        [
+          0.9970559010609898,
+          1.0
+        ],
+        [
+          0.993886462882096,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9973926642239263,
+      "sd": 0.0022163728793003963,
+      "min": 0.9947826086956522,
+      "max": 1.0,
+      "pooled_numerator": 5740.0,
+      "pooled_denominator": 5755.0,
+      "pooled_rate": 0.9973935708079931
+    },
+    "W2.kw.chapter.end_to_end.precision": {
+      "per_repeat": [
+        0.9965217391304347,
+        0.9965156794425087,
+        1.0,
+        0.9982608695652174,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9907407407407407,
+          1.0
+        ],
+        [
+          0.9907403112760256,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.9941520467836257,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9982596576276321,
+      "sd": 0.0017406468070804806,
+      "min": 0.9965156794425087,
+      "max": 1.0,
+      "pooled_numerator": 2870.0,
+      "pooled_denominator": 2875.0,
+      "pooled_rate": 0.9982608695652174
+    },
+    "W2.kw.chapter.end_to_end.recall": {
+      "per_repeat": [
+        0.9947916666666666,
+        0.9930555555555556,
+        0.9982638888888888,
+        0.9965277777777778,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9880544375399427,
+          1.0
+        ],
+        [
+          0.985239852398524,
+          0.998468606431853
+        ],
+        [
+          0.9941290866717817,
+          1.0
+        ],
+        [
+          0.990892116389454,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9965277777777778,
+      "sd": 0.002745032691118375,
+      "min": 0.9930555555555556,
+      "max": 1.0,
+      "pooled_numerator": 2870.0,
+      "pooled_denominator": 2880.0,
+      "pooled_rate": 0.9965277777777778
+    },
+    "W2.kw.chapter_projection.conditional.f1": {
+      "per_repeat": [
+        0.9982668977469671,
+        0.9982668977469671,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9993067590987869,
+      "sd": 0.0009492591984491534,
+      "min": 0.9982668977469671,
+      "max": 1.0,
+      "pooled_numerator": 5766.0,
+      "pooled_denominator": 5770.0,
+      "pooled_rate": 0.9993067590987869
+    },
+    "W2.kw.chapter_projection.conditional.precision": {
+      "per_repeat": [
+        0.9982668977469671,
+        0.9982668977469671,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9993067590987869,
+      "sd": 0.0009492591984491534,
+      "min": 0.9982668977469671,
+      "max": 1.0,
+      "pooled_numerator": 2883.0,
+      "pooled_denominator": 2885.0,
+      "pooled_rate": 0.9993067590987869
+    },
+    "W2.kw.chapter_projection.conditional.recall": {
+      "per_repeat": [
+        0.9982668977469671,
+        0.9982668977469671,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9993067590987869,
+      "sd": 0.0009492591984491534,
+      "min": 0.9982668977469671,
+      "max": 1.0,
+      "pooled_numerator": 2883.0,
+      "pooled_denominator": 2885.0,
+      "pooled_rate": 0.9993067590987869
+    },
+    "W2.kw.chapter_projection.end_to_end.f1": {
+      "per_repeat": [
+        0.9982668977469671,
+        0.9982668977469671,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9993067590987869,
+      "sd": 0.0009492591984491534,
+      "min": 0.9982668977469671,
+      "max": 1.0,
+      "pooled_numerator": 5766.0,
+      "pooled_denominator": 5770.0,
+      "pooled_rate": 0.9993067590987869
+    },
+    "W2.kw.chapter_projection.end_to_end.precision": {
+      "per_repeat": [
+        0.9982668977469671,
+        0.9982668977469671,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9993067590987869,
+      "sd": 0.0009492591984491534,
+      "min": 0.9982668977469671,
+      "max": 1.0,
+      "pooled_numerator": 2883.0,
+      "pooled_denominator": 2885.0,
+      "pooled_rate": 0.9993067590987869
+    },
+    "W2.kw.chapter_projection.end_to_end.recall": {
+      "per_repeat": [
+        0.9982668977469671,
+        0.9982668977469671,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          0.9941060903732809,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9993067590987869,
+      "sd": 0.0009492591984491534,
+      "min": 0.9982668977469671,
+      "max": 1.0,
+      "pooled_numerator": 2883.0,
+      "pooled_denominator": 2885.0,
+      "pooled_rate": 0.9993067590987869
+    },
+    "W2.kw.concept.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.6666666666666666,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3333333333333333,
+      "sd": 0.4714045207910317,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 4.0,
+      "pooled_denominator": 15.0,
+      "pooled_rate": 0.26666666666666666
+    },
+    "W2.kw.concept.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3,
+      "sd": 0.4472135954999579,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 10.0,
+      "pooled_rate": 0.2
+    },
+    "W2.kw.concept.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.4,
+      "sd": 0.5477225575051661,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 5.0,
+      "pooled_rate": 0.4
+    },
+    "W2.kw.concept.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.6666666666666666,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3333333333333333,
+      "sd": 0.4714045207910317,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 4.0,
+      "pooled_denominator": 15.0,
+      "pooled_rate": 0.26666666666666666
+    },
+    "W2.kw.concept.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3,
+      "sd": 0.4472135954999579,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 10.0,
+      "pooled_rate": 0.2
+    },
+    "W2.kw.concept.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.4,
+      "sd": 0.5477225575051661,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 5.0,
+      "pooled_rate": 0.4
+    },
+    "W2.kw.conditional.identified_jaccard": {
+      "per_repeat": [
+        0.9871966417420963,
+        0.9831562377016922,
+        0.9971139971139972,
+        0.989033189033189,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9732388823297914,
+          0.9981634527089072
+        ],
+        [
+          0.9666493506493506,
+          0.996
+        ],
+        [
+          0.9912536443148687,
+          1.0
+        ],
+        [
+          0.9754243004418263,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9913000131181949,
+      "sd": 0.007031881109703267,
+      "min": 0.9831562377016922,
+      "max": 1.0,
+      "pooled_numerator": 490.6935064935065,
+      "pooled_denominator": 495.0,
+      "pooled_rate": 0.9913000131181949
+    },
+    "W2.kw.conditional.joint_exact": {
+      "per_repeat": [
+        0.96,
+        0.95,
+        0.99,
+        0.97,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.92,
+          0.99
+        ],
+        [
+          0.9,
+          0.99
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.93,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.974,
+      "sd": 0.02073644135332774,
+      "min": 0.95,
+      "max": 1.0,
+      "pooled_numerator": 487.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.974
+    },
+    "W2.kw.end_to_end.identified_jaccard": {
+      "per_repeat": [
+        0.9871966417420963,
+        0.9831562377016922,
+        0.9971139971139972,
+        0.989033189033189,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9732388823297914,
+          0.9981634527089072
+        ],
+        [
+          0.9666493506493506,
+          0.996
+        ],
+        [
+          0.9912536443148687,
+          1.0
+        ],
+        [
+          0.9754243004418263,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9913000131181949,
+      "sd": 0.007031881109703267,
+      "min": 0.9831562377016922,
+      "max": 1.0,
+      "pooled_numerator": 490.6935064935065,
+      "pooled_denominator": 495.0,
+      "pooled_rate": 0.9913000131181949
+    },
+    "W2.kw.end_to_end.joint_exact": {
+      "per_repeat": [
+        0.96,
+        0.95,
+        0.99,
+        0.97,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.92,
+          0.99
+        ],
+        [
+          0.9,
+          0.99
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.93,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.974,
+      "sd": 0.02073644135332774,
+      "min": 0.95,
+      "max": 1.0,
+      "pooled_numerator": 487.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.974
+    },
+    "W2.kw.fine_grained.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.6666666666666666,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3333333333333333,
+      "sd": 0.4714045207910317,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 4.0,
+      "pooled_denominator": 15.0,
+      "pooled_rate": 0.26666666666666666
+    },
+    "W2.kw.fine_grained.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3,
+      "sd": 0.4472135954999579,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 10.0,
+      "pooled_rate": 0.2
+    },
+    "W2.kw.fine_grained.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.4,
+      "sd": 0.5477225575051661,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 5.0,
+      "pooled_rate": 0.4
+    },
+    "W2.kw.fine_grained.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.6666666666666666,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3333333333333333,
+      "sd": 0.4714045207910317,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 4.0,
+      "pooled_denominator": 15.0,
+      "pooled_rate": 0.26666666666666666
+    },
+    "W2.kw.fine_grained.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3,
+      "sd": 0.4472135954999579,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 10.0,
+      "pooled_rate": 0.2
+    },
+    "W2.kw.fine_grained.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.4,
+      "sd": 0.5477225575051661,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 5.0,
+      "pooled_rate": 0.4
+    },
+    "W2.kw.skill_cluster.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W2.kw.skill_cluster.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W2.kw.skill_cluster.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W2.kw.skill_cluster.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W2.kw.skill_cluster.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W2.kw.skill_cluster.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "W2.kw_status.conditional.macro_f1": {
+      "per_repeat": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "per_repeat_ci95": [
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ]
+      ],
+      "mean": 0.6666666666666666,
+      "sd": 0.0,
+      "min": 0.6666666666666666,
+      "max": 0.6666666666666666,
+      "pooled_numerator": 990.0,
+      "pooled_denominator": 990.0,
+      "pooled_rate": 1.0
+    },
+    "W2.kw_status.end_to_end.macro_f1": {
+      "per_repeat": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "per_repeat_ci95": [
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ]
+      ],
+      "mean": 0.6666666666666666,
+      "sd": 0.0,
+      "min": 0.6666666666666666,
+      "max": 0.6666666666666666,
+      "pooled_numerator": 990.0,
+      "pooled_denominator": 990.0,
+      "pooled_rate": 1.0
+    },
+    "W2.mastery.conditional.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        0.99,
+        0.99,
+        0.99
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ]
+      ],
+      "mean": 0.994,
+      "sd": 0.005477225575051666,
+      "min": 0.99,
+      "max": 1.0,
+      "pooled_numerator": 497.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.994
+    },
+    "W2.mastery.end_to_end.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        0.99,
+        0.99,
+        0.99
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ]
+      ],
+      "mean": 0.994,
+      "sd": 0.005477225575051666,
+      "min": 0.99,
+      "max": 1.0,
+      "pooled_numerator": 497.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.994
+    },
+    "W2.mastery.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "W2.mastery.ordinal_distance": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.012987012987012988,
+        0.012987012987012988,
+        0.012987012987012988
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.041666666666666664
+        ],
+        [
+          0.0,
+          0.041666666666666664
+        ],
+        [
+          0.0,
+          0.041666666666666664
+        ]
+      ],
+      "mean": 0.007792207792207793,
+      "sd": 0.0071132799675995605,
+      "min": 0.0,
+      "max": 0.012987012987012988,
+      "pooled_numerator": 3.0,
+      "pooled_denominator": 385.0,
+      "pooled_rate": 0.007792207792207792
+    },
+    "W2.mastery.semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W2.parse_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W2.runtime_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W2.schema_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "W2.source_gap_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.0
+    },
+    "all.dependency_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.0
+    },
+    "all.engagement.conditional.exact": {
+      "per_repeat": [
+        0.945,
+        0.955,
+        0.95,
+        0.94,
+        0.955
+      ],
+      "per_repeat_ci95": [
+        [
+          0.91,
+          0.975
+        ],
+        [
+          0.925,
+          0.98
+        ],
+        [
+          0.92,
+          0.975
+        ],
+        [
+          0.905,
+          0.97
+        ],
+        [
+          0.925,
+          0.98
+        ]
+      ],
+      "mean": 0.949,
+      "sd": 0.006519202405202654,
+      "min": 0.94,
+      "max": 0.955,
+      "pooled_numerator": 949.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.949
+    },
+    "all.engagement.end_to_end.exact": {
+      "per_repeat": [
+        0.945,
+        0.955,
+        0.95,
+        0.94,
+        0.955
+      ],
+      "per_repeat_ci95": [
+        [
+          0.91,
+          0.975
+        ],
+        [
+          0.925,
+          0.98
+        ],
+        [
+          0.92,
+          0.975
+        ],
+        [
+          0.905,
+          0.97
+        ],
+        [
+          0.925,
+          0.98
+        ]
+      ],
+      "mean": 0.949,
+      "sd": 0.006519202405202654,
+      "min": 0.94,
+      "max": 0.955,
+      "pooled_numerator": 949.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.949
+    },
+    "all.engagement.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 1000.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 1.0
+    },
+    "all.engagement.ordinal_distance": {
+      "per_repeat": [
+        0.06321839080459771,
+        0.05172413793103448,
+        0.05747126436781609,
+        0.06896551724137931,
+        0.05172413793103448
+      ],
+      "per_repeat_ci95": [
+        [
+          0.029239766081871343,
+          0.10179640718562874
+        ],
+        [
+          0.022598870056497175,
+          0.0872093023255814
+        ],
+        [
+          0.027624309392265192,
+          0.09302325581395349
+        ],
+        [
+          0.03296703296703297,
+          0.11181519994416897
+        ],
+        [
+          0.022595696057893737,
+          0.08620689655172414
+        ]
+      ],
+      "mean": 0.05862068965517241,
+      "sd": 0.00749333609793408,
+      "min": 0.05172413793103448,
+      "max": 0.06896551724137931,
+      "pooled_numerator": 51.0,
+      "pooled_denominator": 870.0,
+      "pooled_rate": 0.05862068965517241
+    },
+    "all.engagement.semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.0
+    },
+    "all.global_semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.0
+    },
+    "all.knowledge_weakness.conditional.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 1000.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 1.0
+    },
+    "all.knowledge_weakness.end_to_end.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 1000.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 1.0
+    },
+    "all.knowledge_weakness.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 1000.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 1.0
+    },
+    "all.knowledge_weakness.semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.0
+    },
+    "all.kw.canonical.conditional.f1": {
+      "per_repeat": [
+        0.9939975990396158,
+        0.9915966386554622,
+        0.9987995198079231,
+        0.9963985594237695,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9869621903520208,
+          0.9988864142538976
+        ],
+        [
+          0.9828041515541516,
+          0.9986522911051213
+        ],
+        [
+          0.9959294436906377,
+          1.0
+        ],
+        [
+          0.9915963861506141,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9961584633853542,
+      "sd": 0.0034376521160327275,
+      "min": 0.9915966386554622,
+      "max": 1.0,
+      "pooled_numerator": 8298.0,
+      "pooled_denominator": 8330.0,
+      "pooled_rate": 0.9961584633853542
+    },
+    "all.kw.canonical.conditional.precision": {
+      "per_repeat": [
+        0.9939975990396158,
+        0.9915966386554622,
+        0.9987995198079231,
+        0.9963985594237695,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9869621903520208,
+          0.9988864142538976
+        ],
+        [
+          0.9828041515541516,
+          0.9986522911051213
+        ],
+        [
+          0.9959294436906377,
+          1.0
+        ],
+        [
+          0.9915963861506141,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9961584633853542,
+      "sd": 0.0034376521160327275,
+      "min": 0.9915966386554622,
+      "max": 1.0,
+      "pooled_numerator": 4149.0,
+      "pooled_denominator": 4165.0,
+      "pooled_rate": 0.9961584633853542
+    },
+    "all.kw.canonical.conditional.recall": {
+      "per_repeat": [
+        0.9939975990396158,
+        0.9915966386554622,
+        0.9987995198079231,
+        0.9963985594237695,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9869621903520208,
+          0.9988864142538976
+        ],
+        [
+          0.9828041515541516,
+          0.9986522911051213
+        ],
+        [
+          0.9959294436906377,
+          1.0
+        ],
+        [
+          0.9915963861506141,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9961584633853542,
+      "sd": 0.0034376521160327275,
+      "min": 0.9915966386554622,
+      "max": 1.0,
+      "pooled_numerator": 4149.0,
+      "pooled_denominator": 4165.0,
+      "pooled_rate": 0.9961584633853542
+    },
+    "all.kw.canonical.end_to_end.f1": {
+      "per_repeat": [
+        0.9939975990396158,
+        0.9915966386554622,
+        0.9987995198079231,
+        0.9963985594237695,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9869621903520208,
+          0.9988864142538976
+        ],
+        [
+          0.9828041515541516,
+          0.9986522911051213
+        ],
+        [
+          0.9959294436906377,
+          1.0
+        ],
+        [
+          0.9915963861506141,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9961584633853542,
+      "sd": 0.0034376521160327275,
+      "min": 0.9915966386554622,
+      "max": 1.0,
+      "pooled_numerator": 8298.0,
+      "pooled_denominator": 8330.0,
+      "pooled_rate": 0.9961584633853542
+    },
+    "all.kw.canonical.end_to_end.precision": {
+      "per_repeat": [
+        0.9939975990396158,
+        0.9915966386554622,
+        0.9987995198079231,
+        0.9963985594237695,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9869621903520208,
+          0.9988864142538976
+        ],
+        [
+          0.9828041515541516,
+          0.9986522911051213
+        ],
+        [
+          0.9959294436906377,
+          1.0
+        ],
+        [
+          0.9915963861506141,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9961584633853542,
+      "sd": 0.0034376521160327275,
+      "min": 0.9915966386554622,
+      "max": 1.0,
+      "pooled_numerator": 4149.0,
+      "pooled_denominator": 4165.0,
+      "pooled_rate": 0.9961584633853542
+    },
+    "all.kw.canonical.end_to_end.recall": {
+      "per_repeat": [
+        0.9939975990396158,
+        0.9915966386554622,
+        0.9987995198079231,
+        0.9963985594237695,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9869621903520208,
+          0.9988864142538976
+        ],
+        [
+          0.9828041515541516,
+          0.9986522911051213
+        ],
+        [
+          0.9959294436906377,
+          1.0
+        ],
+        [
+          0.9915963861506141,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9961584633853542,
+      "sd": 0.0034376521160327275,
+      "min": 0.9915966386554622,
+      "max": 1.0,
+      "pooled_numerator": 4149.0,
+      "pooled_denominator": 4165.0,
+      "pooled_rate": 0.9961584633853542
+    },
+    "all.kw.chapter.conditional.f1": {
+      "per_repeat": [
+        0.9957907396271798,
+        0.9945815773630343,
+        0.9993986770895971,
+        0.9981960312687913,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9896907216494846,
+          0.9994428969359331
+        ],
+        [
+          0.9881531579507935,
+          0.9993256911665542
+        ],
+        [
+          0.9979605363559428,
+          1.0
+        ],
+        [
+          0.9957804633965609,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9975934050697205,
+      "sd": 0.0023310176636233246,
+      "min": 0.9945815773630343,
+      "max": 1.0,
+      "pooled_numerator": 8294.0,
+      "pooled_denominator": 8314.0,
+      "pooled_rate": 0.9975944190522011
+    },
+    "all.kw.chapter.conditional.precision": {
+      "per_repeat": [
+        0.9963898916967509,
+        0.9963811821471653,
+        1.0,
+        0.9987966305655837,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9901096181046677,
+          1.0
+        ],
+        [
+          0.9900769036997014,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.9959785522788204,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9983135408818999,
+      "sd": 0.0018272999769986633,
+      "min": 0.9963811821471653,
+      "max": 1.0,
+      "pooled_numerator": 4147.0,
+      "pooled_denominator": 4154.0,
+      "pooled_rate": 0.9983148772267694
+    },
+    "all.kw.chapter.conditional.recall": {
+      "per_repeat": [
+        0.9951923076923077,
+        0.9927884615384616,
+        0.9987980769230769,
+        0.9975961538461539,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9885054164517281,
+          1.0
+        ],
+        [
+          0.9844311377245509,
+          0.9988801791713325
+        ],
+        [
+          0.9959293746044818,
+          1.0
+        ],
+        [
+          0.9936465577724538,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.996875,
+      "sd": 0.002894614081440436,
+      "min": 0.9927884615384616,
+      "max": 1.0,
+      "pooled_numerator": 4147.0,
+      "pooled_denominator": 4160.0,
+      "pooled_rate": 0.996875
+    },
+    "all.kw.chapter.end_to_end.f1": {
+      "per_repeat": [
+        0.9957907396271798,
+        0.9945815773630343,
+        0.9993986770895971,
+        0.9981960312687913,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9896907216494846,
+          0.9994428969359331
+        ],
+        [
+          0.9881531579507935,
+          0.9993256911665542
+        ],
+        [
+          0.9979605363559428,
+          1.0
+        ],
+        [
+          0.9957804633965609,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9975934050697205,
+      "sd": 0.0023310176636233246,
+      "min": 0.9945815773630343,
+      "max": 1.0,
+      "pooled_numerator": 8294.0,
+      "pooled_denominator": 8314.0,
+      "pooled_rate": 0.9975944190522011
+    },
+    "all.kw.chapter.end_to_end.precision": {
+      "per_repeat": [
+        0.9963898916967509,
+        0.9963811821471653,
+        1.0,
+        0.9987966305655837,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9901096181046677,
+          1.0
+        ],
+        [
+          0.9900769036997014,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.9959785522788204,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9983135408818999,
+      "sd": 0.0018272999769986633,
+      "min": 0.9963811821471653,
+      "max": 1.0,
+      "pooled_numerator": 4147.0,
+      "pooled_denominator": 4154.0,
+      "pooled_rate": 0.9983148772267694
+    },
+    "all.kw.chapter.end_to_end.recall": {
+      "per_repeat": [
+        0.9951923076923077,
+        0.9927884615384616,
+        0.9987980769230769,
+        0.9975961538461539,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9885054164517281,
+          1.0
+        ],
+        [
+          0.9844311377245509,
+          0.9988801791713325
+        ],
+        [
+          0.9959293746044818,
+          1.0
+        ],
+        [
+          0.9936465577724538,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.996875,
+      "sd": 0.002894614081440436,
+      "min": 0.9927884615384616,
+      "max": 1.0,
+      "pooled_numerator": 4147.0,
+      "pooled_denominator": 4160.0,
+      "pooled_rate": 0.996875
+    },
+    "all.kw.chapter_projection.conditional.f1": {
+      "per_repeat": [
+        0.9975990396158463,
+        0.9975990396158463,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9990396158463385,
+      "sd": 0.0013150601620772597,
+      "min": 0.9975990396158463,
+      "max": 1.0,
+      "pooled_numerator": 8322.0,
+      "pooled_denominator": 8330.0,
+      "pooled_rate": 0.9990396158463385
+    },
+    "all.kw.chapter_projection.conditional.precision": {
+      "per_repeat": [
+        0.9975990396158463,
+        0.9975990396158463,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9990396158463385,
+      "sd": 0.0013150601620772597,
+      "min": 0.9975990396158463,
+      "max": 1.0,
+      "pooled_numerator": 4161.0,
+      "pooled_denominator": 4165.0,
+      "pooled_rate": 0.9990396158463385
+    },
+    "all.kw.chapter_projection.conditional.recall": {
+      "per_repeat": [
+        0.9975990396158463,
+        0.9975990396158463,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9990396158463385,
+      "sd": 0.0013150601620772597,
+      "min": 0.9975990396158463,
+      "max": 1.0,
+      "pooled_numerator": 4161.0,
+      "pooled_denominator": 4165.0,
+      "pooled_rate": 0.9990396158463385
+    },
+    "all.kw.chapter_projection.end_to_end.f1": {
+      "per_repeat": [
+        0.9975990396158463,
+        0.9975990396158463,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9990396158463385,
+      "sd": 0.0013150601620772597,
+      "min": 0.9975990396158463,
+      "max": 1.0,
+      "pooled_numerator": 8322.0,
+      "pooled_denominator": 8330.0,
+      "pooled_rate": 0.9990396158463385
+    },
+    "all.kw.chapter_projection.end_to_end.precision": {
+      "per_repeat": [
+        0.9975990396158463,
+        0.9975990396158463,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9990396158463385,
+      "sd": 0.0013150601620772597,
+      "min": 0.9975990396158463,
+      "max": 1.0,
+      "pooled_numerator": 4161.0,
+      "pooled_denominator": 4165.0,
+      "pooled_rate": 0.9990396158463385
+    },
+    "all.kw.chapter_projection.end_to_end.recall": {
+      "per_repeat": [
+        0.9975990396158463,
+        0.9975990396158463,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          0.9920077922077922,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9990396158463385,
+      "sd": 0.0013150601620772597,
+      "min": 0.9975990396158463,
+      "max": 1.0,
+      "pooled_numerator": 4161.0,
+      "pooled_denominator": 4165.0,
+      "pooled_rate": 0.9990396158463385
+    },
+    "all.kw.concept.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.6666666666666666,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3333333333333333,
+      "sd": 0.4714045207910317,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 4.0,
+      "pooled_denominator": 16.0,
+      "pooled_rate": 0.25
+    },
+    "all.kw.concept.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3,
+      "sd": 0.4472135954999579,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 11.0,
+      "pooled_rate": 0.18181818181818182
+    },
+    "all.kw.concept.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.4,
+      "sd": 0.5477225575051661,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 5.0,
+      "pooled_rate": 0.4
+    },
+    "all.kw.concept.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.6666666666666666,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3333333333333333,
+      "sd": 0.4714045207910317,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 4.0,
+      "pooled_denominator": 16.0,
+      "pooled_rate": 0.25
+    },
+    "all.kw.concept.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3,
+      "sd": 0.4472135954999579,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 11.0,
+      "pooled_rate": 0.18181818181818182
+    },
+    "all.kw.concept.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.4,
+      "sd": 0.5477225575051661,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 5.0,
+      "pooled_rate": 0.4
+    },
+    "all.kw.conditional.identified_jaccard": {
+      "per_repeat": [
+        0.9915171533668644,
+        0.9868928759102169,
+        0.9983484723369117,
+        0.9937241948802642,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9823218446394787,
+          0.9983673469387756
+        ],
+        [
+          0.9731544178622143,
+          0.9977142857142857
+        ],
+        [
+          0.9948364888123924,
+          1.0
+        ],
+        [
+          0.9857142857142858,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9940965392988514,
+      "sd": 0.0052823863257786515,
+      "min": 0.9868928759102169,
+      "max": 1.0,
+      "pooled_numerator": 859.8935064935065,
+      "pooled_denominator": 865.0,
+      "pooled_rate": 0.9940965392988514
+    },
+    "all.kw.conditional.joint_exact": {
+      "per_repeat": [
+        0.975,
+        0.965,
+        0.995,
+        0.985,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.945,
+          0.995
+        ],
+        [
+          0.93,
+          0.995
+        ],
+        [
+          0.985,
+          1.0
+        ],
+        [
+          0.965,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.984,
+      "sd": 0.014317821063276366,
+      "min": 0.965,
+      "max": 1.0,
+      "pooled_numerator": 984.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.984
+    },
+    "all.kw.end_to_end.identified_jaccard": {
+      "per_repeat": [
+        0.9915171533668644,
+        0.9868928759102169,
+        0.9983484723369117,
+        0.9937241948802642,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9823218446394787,
+          0.9983673469387756
+        ],
+        [
+          0.9731544178622143,
+          0.9977142857142857
+        ],
+        [
+          0.9948364888123924,
+          1.0
+        ],
+        [
+          0.9857142857142858,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9940965392988514,
+      "sd": 0.0052823863257786515,
+      "min": 0.9868928759102169,
+      "max": 1.0,
+      "pooled_numerator": 859.8935064935065,
+      "pooled_denominator": 865.0,
+      "pooled_rate": 0.9940965392988514
+    },
+    "all.kw.end_to_end.joint_exact": {
+      "per_repeat": [
+        0.975,
+        0.965,
+        0.995,
+        0.985,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.945,
+          0.995
+        ],
+        [
+          0.93,
+          0.995
+        ],
+        [
+          0.985,
+          1.0
+        ],
+        [
+          0.965,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.984,
+      "sd": 0.014317821063276366,
+      "min": 0.965,
+      "max": 1.0,
+      "pooled_numerator": 984.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.984
+    },
+    "all.kw.fine_grained.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.6666666666666666,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3333333333333333,
+      "sd": 0.4714045207910317,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 4.0,
+      "pooled_denominator": 16.0,
+      "pooled_rate": 0.25
+    },
+    "all.kw.fine_grained.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3,
+      "sd": 0.4472135954999579,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 11.0,
+      "pooled_rate": 0.18181818181818182
+    },
+    "all.kw.fine_grained.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.4,
+      "sd": 0.5477225575051661,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 5.0,
+      "pooled_rate": 0.4
+    },
+    "all.kw.fine_grained.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.6666666666666666,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3333333333333333,
+      "sd": 0.4714045207910317,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 4.0,
+      "pooled_denominator": 16.0,
+      "pooled_rate": 0.25
+    },
+    "all.kw.fine_grained.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.3,
+      "sd": 0.4472135954999579,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 11.0,
+      "pooled_rate": 0.18181818181818182
+    },
+    "all.kw.fine_grained.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mean": 0.4,
+      "sd": 0.5477225575051661,
+      "min": 0.0,
+      "max": 1.0,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 5.0,
+      "pooled_rate": 0.4
+    },
+    "all.kw.skill_cluster.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "all.kw.skill_cluster.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "all.kw.skill_cluster.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "all.kw.skill_cluster.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "all.kw.skill_cluster.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "all.kw.skill_cluster.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "all.kw_status.conditional.macro_f1": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 1730.0,
+      "pooled_denominator": 1730.0,
+      "pooled_rate": 1.0
+    },
+    "all.kw_status.end_to_end.macro_f1": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 1730.0,
+      "pooled_denominator": 1730.0,
+      "pooled_rate": 1.0
+    },
+    "all.mastery.conditional.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        0.99,
+        0.99,
+        0.995
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.975,
+          1.0
+        ],
+        [
+          0.975,
+          1.0
+        ],
+        [
+          0.985,
+          1.0
+        ]
+      ],
+      "mean": 0.995,
+      "sd": 0.0050000000000000044,
+      "min": 0.99,
+      "max": 1.0,
+      "pooled_numerator": 995.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.995
+    },
+    "all.mastery.end_to_end.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        0.99,
+        0.99,
+        0.995
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.975,
+          1.0
+        ],
+        [
+          0.975,
+          1.0
+        ],
+        [
+          0.985,
+          1.0
+        ]
+      ],
+      "mean": 0.995,
+      "sd": 0.0050000000000000044,
+      "min": 0.99,
+      "max": 1.0,
+      "pooled_numerator": 995.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.995
+    },
+    "all.mastery.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 1000.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 1.0
+    },
+    "all.mastery.ordinal_distance": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.013071895424836602,
+        0.013071895424836602,
+        0.006535947712418301
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.03355704697986577
+        ],
+        [
+          0.0,
+          0.03355704697986577
+        ],
+        [
+          0.0,
+          0.02040816326530612
+        ]
+      ],
+      "mean": 0.006535947712418301,
+      "sd": 0.006535947712418301,
+      "min": 0.0,
+      "max": 0.013071895424836602,
+      "pooled_numerator": 5.0,
+      "pooled_denominator": 765.0,
+      "pooled_rate": 0.006535947712418301
+    },
+    "all.mastery.semantic_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.0
+    },
+    "all.parse_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.0
+    },
+    "all.runtime_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.0
+    },
+    "all.schema_failure_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.0
+    },
+    "all.source_gap_rate": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 1000.0,
+      "pooled_rate": 0.0
+    },
+    "scene.carry_without_relevant_new_evidence.kw_sequence_exact": {
+      "per_repeat": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "per_repeat_ci95": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "scene.chapter_refinement.kw_sequence_exact": {
+      "per_repeat": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "per_repeat_ci95": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "scene.counter_evidence_resolution.kw_sequence_exact": {
+      "per_repeat": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "per_repeat_ci95": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "scene.cross_week_singleton_add.kw_sequence_exact": {
+      "per_repeat": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "per_repeat_ci95": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.engagement.conditional.direction_exact": {
+      "per_repeat": [
+        0.918918918918919,
+        0.9459459459459459,
+        0.918918918918919,
+        0.9324324324324325,
+        0.9324324324324325
+      ],
+      "per_repeat_ci95": [
+        [
+          0.8529411764705882,
+          0.9733333333333334
+        ],
+        [
+          0.8888888888888888,
+          0.9871794871794872
+        ],
+        [
+          0.853650406504065,
+          0.9736842105263158
+        ],
+        [
+          0.8701298701298701,
+          0.9861111111111112
+        ],
+        [
+          0.8705882352941177,
+          0.9861111111111112
+        ]
+      ],
+      "mean": 0.9297297297297298,
+      "sd": 0.011306216574784781,
+      "min": 0.918918918918919,
+      "max": 0.9459459459459459,
+      "pooled_numerator": 344.0,
+      "pooled_denominator": 370.0,
+      "pooled_rate": 0.9297297297297298
+    },
+    "sequence.engagement.conditional.exact": {
+      "per_repeat": [
+        0.89,
+        0.91,
+        0.9,
+        0.89,
+        0.91
+      ],
+      "per_repeat_ci95": [
+        [
+          0.82,
+          0.95
+        ],
+        [
+          0.85,
+          0.96
+        ],
+        [
+          0.84,
+          0.95
+        ],
+        [
+          0.83,
+          0.95
+        ],
+        [
+          0.85,
+          0.96
+        ]
+      ],
+      "mean": 0.9,
+      "sd": 0.010000000000000009,
+      "min": 0.89,
+      "max": 0.91,
+      "pooled_numerator": 450.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.9
+    },
+    "sequence.engagement.end_to_end.direction_exact": {
+      "per_repeat": [
+        0.918918918918919,
+        0.9459459459459459,
+        0.918918918918919,
+        0.9324324324324325,
+        0.9324324324324325
+      ],
+      "per_repeat_ci95": [
+        [
+          0.8529411764705882,
+          0.9733333333333334
+        ],
+        [
+          0.8888888888888888,
+          0.9871794871794872
+        ],
+        [
+          0.853650406504065,
+          0.9736842105263158
+        ],
+        [
+          0.8701298701298701,
+          0.9861111111111112
+        ],
+        [
+          0.8705882352941177,
+          0.9861111111111112
+        ]
+      ],
+      "mean": 0.9297297297297298,
+      "sd": 0.011306216574784781,
+      "min": 0.918918918918919,
+      "max": 0.9459459459459459,
+      "pooled_numerator": 344.0,
+      "pooled_denominator": 370.0,
+      "pooled_rate": 0.9297297297297298
+    },
+    "sequence.engagement.end_to_end.exact": {
+      "per_repeat": [
+        0.89,
+        0.91,
+        0.9,
+        0.89,
+        0.91
+      ],
+      "per_repeat_ci95": [
+        [
+          0.82,
+          0.95
+        ],
+        [
+          0.85,
+          0.96
+        ],
+        [
+          0.84,
+          0.95
+        ],
+        [
+          0.83,
+          0.95
+        ],
+        [
+          0.85,
+          0.96
+        ]
+      ],
+      "mean": 0.9,
+      "sd": 0.010000000000000009,
+      "min": 0.89,
+      "max": 0.91,
+      "pooled_numerator": 450.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.9
+    },
+    "sequence.engagement.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "sequence.knowledge_weakness.conditional.exact": {
+      "per_repeat": [
+        0.96,
+        0.95,
+        0.99,
+        0.97,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.92,
+          0.99
+        ],
+        [
+          0.9,
+          0.99
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.93,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.974,
+      "sd": 0.02073644135332774,
+      "min": 0.95,
+      "max": 1.0,
+      "pooled_numerator": 487.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.974
+    },
+    "sequence.knowledge_weakness.end_to_end.exact": {
+      "per_repeat": [
+        0.96,
+        0.95,
+        0.99,
+        0.97,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.92,
+          0.99
+        ],
+        [
+          0.9,
+          0.99
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.93,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.974,
+      "sd": 0.02073644135332774,
+      "min": 0.95,
+      "max": 1.0,
+      "pooled_numerator": 487.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.974
+    },
+    "sequence.knowledge_weakness.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "sequence.mastery.conditional.direction_exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        0.9818181818181818,
+        0.9818181818181818,
+        0.9818181818181818
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.939378478664193,
+          1.0
+        ],
+        [
+          0.939378478664193,
+          1.0
+        ],
+        [
+          0.939378478664193,
+          1.0
+        ]
+      ],
+      "mean": 0.9890909090909091,
+      "sd": 0.009958591954639388,
+      "min": 0.9818181818181818,
+      "max": 1.0,
+      "pooled_numerator": 272.0,
+      "pooled_denominator": 275.0,
+      "pooled_rate": 0.9890909090909091
+    },
+    "sequence.mastery.conditional.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        0.98,
+        0.98,
+        0.99
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.95,
+          1.0
+        ],
+        [
+          0.95,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ]
+      ],
+      "mean": 0.99,
+      "sd": 0.010000000000000009,
+      "min": 0.98,
+      "max": 1.0,
+      "pooled_numerator": 495.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.99
+    },
+    "sequence.mastery.end_to_end.direction_exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        0.9818181818181818,
+        0.9818181818181818,
+        0.9818181818181818
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.939378478664193,
+          1.0
+        ],
+        [
+          0.939378478664193,
+          1.0
+        ],
+        [
+          0.939378478664193,
+          1.0
+        ]
+      ],
+      "mean": 0.9890909090909091,
+      "sd": 0.009958591954639388,
+      "min": 0.9818181818181818,
+      "max": 1.0,
+      "pooled_numerator": 272.0,
+      "pooled_denominator": 275.0,
+      "pooled_rate": 0.9890909090909091
+    },
+    "sequence.mastery.end_to_end.exact": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        0.98,
+        0.98,
+        0.99
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.95,
+          1.0
+        ],
+        [
+          0.95,
+          1.0
+        ],
+        [
+          0.97,
+          1.0
+        ]
+      ],
+      "mean": 0.99,
+      "sd": 0.010000000000000009,
+      "min": 0.98,
+      "max": 1.0,
+      "pooled_numerator": 495.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.99
+    },
+    "sequence.mastery.evaluability": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "sequence.operations.added.conditional.f1": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 3190.0,
+      "pooled_denominator": 3210.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.added.conditional.precision": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 1595.0,
+      "pooled_denominator": 1605.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.added.conditional.recall": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 1595.0,
+      "pooled_denominator": 1605.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.added.end_to_end.f1": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 3190.0,
+      "pooled_denominator": 3210.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.added.end_to_end.precision": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 1595.0,
+      "pooled_denominator": 1605.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.added.end_to_end.recall": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 1595.0,
+      "pooled_denominator": 1605.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.conditional.self_consistent": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "sequence.operations.conditional.strict_exact": {
+      "per_repeat": [
+        0.96,
+        0.95,
+        0.99,
+        0.97,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.92,
+          0.99
+        ],
+        [
+          0.9,
+          0.99
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.93,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.974,
+      "sd": 0.02073644135332774,
+      "min": 0.95,
+      "max": 1.0,
+      "pooled_numerator": 487.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.974
+    },
+    "sequence.operations.end_to_end.self_consistent": {
+      "per_repeat": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pooled_numerator": 500.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 1.0
+    },
+    "sequence.operations.end_to_end.strict_exact": {
+      "per_repeat": [
+        0.96,
+        0.95,
+        0.99,
+        0.97,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.92,
+          0.99
+        ],
+        [
+          0.9,
+          0.99
+        ],
+        [
+          0.97,
+          1.0
+        ],
+        [
+          0.93,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.974,
+      "sd": 0.02073644135332774,
+      "min": 0.95,
+      "max": 1.0,
+      "pooled_numerator": 487.0,
+      "pooled_denominator": 500.0,
+      "pooled_rate": 0.974
+    },
+    "sequence.operations.knowledge_change.conditional.f1": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 3190.0,
+      "pooled_denominator": 3210.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.knowledge_change.conditional.precision": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 1595.0,
+      "pooled_denominator": 1605.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.knowledge_change.conditional.recall": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 1595.0,
+      "pooled_denominator": 1605.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.knowledge_change.end_to_end.f1": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 3190.0,
+      "pooled_denominator": 3210.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.knowledge_change.end_to_end.precision": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 1595.0,
+      "pooled_denominator": 1605.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.knowledge_change.end_to_end.recall": {
+      "per_repeat": [
+        0.9906542056074766,
+        0.9906542056074766,
+        0.9968847352024922,
+        0.9906542056074766,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          0.9893233676518165,
+          1.0
+        ],
+        [
+          0.9777777777777777,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.9937694704049844,
+      "sd": 0.004405649727018989,
+      "min": 0.9906542056074766,
+      "max": 1.0,
+      "pooled_numerator": 1595.0,
+      "pooled_denominator": 1605.0,
+      "pooled_rate": 0.9937694704049844
+    },
+    "sequence.operations.persisted.conditional.f1": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 2554.0,
+      "pooled_denominator": 2560.0,
+      "pooled_rate": 0.99765625
+    },
+    "sequence.operations.persisted.conditional.precision": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.99765625
+    },
+    "sequence.operations.persisted.conditional.recall": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.99765625
+    },
+    "sequence.operations.persisted.end_to_end.f1": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 2554.0,
+      "pooled_denominator": 2560.0,
+      "pooled_rate": 0.99765625
+    },
+    "sequence.operations.persisted.end_to_end.precision": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.99765625
+    },
+    "sequence.operations.persisted.end_to_end.recall": {
+      "per_repeat": [
+        0.99609375,
+        0.9921875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.9870689655172413,
+          1.0
+        ],
+        [
+          0.9800990069572456,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "mean": 0.99765625,
+      "sd": 0.0034938562148434213,
+      "min": 0.9921875,
+      "max": 1.0,
+      "pooled_numerator": 1277.0,
+      "pooled_denominator": 1280.0,
+      "pooled_rate": 0.99765625
+    },
+    "sequence.operations.prior_inference_correction.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.prior_inference_correction.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.prior_inference_correction.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.prior_inference_correction.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.prior_inference_correction.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.prior_inference_correction.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.refined.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.refined.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.refined.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.refined.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.refined.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.refined.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.resolved.conditional.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.resolved.conditional.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.resolved.conditional.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.resolved.end_to_end.f1": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.resolved.end_to_end.precision": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    },
+    "sequence.operations.resolved.end_to_end.recall": {
+      "per_repeat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_repeat_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pooled_numerator": 0.0,
+      "pooled_denominator": 0.0,
+      "pooled_rate": null
+    }
+  }
+}

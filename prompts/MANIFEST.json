@@ -1,0 +1,20 @@
+{
+  "assets": [
+    "prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/README.md",
+    "prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/README.zh-CN.md",
+    "prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/history_reconstruction.md",
+    "prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/index.json",
+    "prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/initial.md",
+    "prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/raw_history_rebuild.md",
+    "prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/state_inheritance.md",
+    "prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/stateless.md",
+    "prompts/fixtures/dynamic_profiler_cases_v1.jsonl"
+  ],
+  "current_policy": "engagement_rubric_v2",
+  "notes": [
+    "Active two-week formal profiling prompt bank: prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/index.json (five standalone per-mode Stage 2 system prompts consuming Stage 1 deterministic bounds, DTO v2 handles, and exercise-table encoding).",
+    "Human-adjudicated two-timepoint dynamic synthetic expectation suite: prompts/fixtures/dynamic_profiler_cases_v1.jsonl."
+  ],
+  "purpose": "Phase 2 dynamic learner profiling prompt assets and synthetic verification suite",
+  "stage1_rule_revision": "stage1_rules_2w_v2"
+}

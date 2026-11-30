@@ -1,0 +1,154 @@
+{
+  "authorization": null,
+  "batch_size": 100,
+  "chat_template": "{% macro render_extra_keys(json_dict, handled_keys) %}\n    {%- if json_dict is mapping %}\n        {%- for json_key in json_dict if json_key not in handled_keys %}\n            {%- if json_dict[json_key] is mapping or (json_dict[json_key] is sequence and json_dict[json_key] is not string) %}\n                {{- '\\n<' ~ json_key ~ '>' ~ (json_dict[json_key] | tojson | safe) ~ '</' ~ json_key ~ '>' }}\n            {%- else %}\n                {{-'\\n<' ~ json_key ~ '>' ~ (json_dict[json_key] | string) ~ '</' ~ json_key ~ '>' }}\n            {%- endif %}\n        {%- endfor %}\n    {%- endif %}\n{% endmacro %}\n{%- set enable_thinking = enable_thinking if enable_thinking is defined else True %}\n{%- set truncate_history_thinking = truncate_history_thinking if truncate_history_thinking is defined else True %}\n{%- set ns = namespace(last_user_idx = -1) %}\n{%- set loop_messages = messages %}\n{%- for m in loop_messages %}\n  {%- if m[\"role\"] == \"user\" %}\n    {%- set ns.last_user_idx = loop.index0 %}\n  {%- endif %}\n{%- endfor %}\n{%- if messages[0][\"role\"] == \"system\" %}\n    {%- set system_message = messages[0][\"content\"] %}\n    {%- set loop_messages = messages[1:] %}\n{%- else %}\n    {%- set system_message = \"\" %}\n    {%- set loop_messages = messages %}\n{%- endif %}\n{%- if not tools is defined %}\n    {%- set tools = [] %}\n{%- endif %}\n{%- set ns = namespace(last_user_idx = -1) %}\n{%- for m in loop_messages %}\n  {%- if m[\"role\"] == \"user\" %}\n    {%- set ns.last_user_idx = loop.index0 %}\n  {%- endif %}\n{%- endfor %}\n{%- if system_message is defined %}\n    {{- \"<|im_start|>system\\n\" + system_message }}\n{%- else %}\n    {%- if tools is iterable and tools | length > 0 %}\n        {{- \"<|im_start|>system\\n\" }}\n    {%- endif %}\n{%- endif %}\n{%- if tools is iterable and tools | length > 0 %}\n    {%- if system_message is defined and system_message | length > 0 %}\n        {{- \"\\n\\n\" }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou have access to the following functions:\\n\\n\" }}\n    {{- \"<tools>\" }}\n    {%- for tool in tools %}\n        {%- if tool.function is defined %}\n            {%- set tool = tool.function %}\n        {%- endif %}\n        {{- \"\\n<function>\\n<name>\" ~ tool.name ~ \"</name>\" }}\n        {%- if tool.description is defined %}\n            {{- '\\n<description>' ~ (tool.description | trim) ~ '</description>' }}\n        {%- endif %}\n        {{- '\\n<parameters>' }}\n        {%- if tool.parameters is defined and tool.parameters is mapping and tool.parameters.properties is defined and tool.parameters.properties is mapping %}\n            {%- for param_name, param_fields in tool.parameters.properties|items %}\n                {{- '\\n<parameter>' }}\n                {{- '\\n<name>' ~ param_name ~ '</name>' }}\n                {%- if param_fields.type is defined %}\n                    {{- '\\n<type>' ~ (param_fields.type | string) ~ '</type>' }}\n                {%- endif %}\n                {%- if param_fields.description is defined %}\n                    {{- '\\n<description>' ~ (param_fields.description | trim) ~ '</description>' }}\n                {%- endif %}\n                {%- if param_fields.enum is defined %}\n                    {{- '\\n<enum>' ~ (param_fields.enum | tojson | safe) ~ '</enum>' }}\n                {%- endif %}\n                {%- set handled_keys = ['name', 'type', 'description', 'enum'] %}\n                {{- render_extra_keys(param_fields, handled_keys) }}\n                {{- '\\n</parameter>' }}\n            {%- endfor %}\n        {%- endif %}\n        {% set handled_keys = ['type', 'properties', 'required'] %}\n        {{- render_extra_keys(tool.parameters, handled_keys) }}\n        {%- if tool.parameters is defined and tool.parameters.required is defined %}\n            {{- '\\n<required>' ~ (tool.parameters.required | tojson | safe) ~ '</required>' }}\n        {%- endif %}\n        {{- '\\n</parameters>' }}\n        {%- set handled_keys = ['type', 'name', 'description', 'parameters'] %}\n        {{- render_extra_keys(tool, handled_keys) }}\n        {{- '\\n</function>' }}\n    {%- endfor %}\n    {{- \"\\n</tools>\" }}\n    {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<tool_call>\\n<function=example_function_name>\\n<parameter=example_parameter_1>\\nvalue_1\\n</parameter>\\n<parameter=example_parameter_2>\\nThis is the value for the second parameter\\nthat can span\\nmultiple lines\\n</parameter>\\n</function>\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\\n- Required parameters MUST be specified\\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\\n</IMPORTANT>' }}\n{%- endif %}\n{%- if system_message is defined %}\n    {{- '<|im_end|>\\n' }}\n{%- else %}\n    {%- if tools is iterable and tools | length > 0 %}\n        {{- '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in loop_messages %}\n    {%- if message.role == \"assistant\" %}\n        {%- if message.reasoning_content is defined and message.reasoning_content is string and message.reasoning_content | trim | length > 0 %}\n            {%- set content = \"<think>\\n\" ~ message.reasoning_content ~ \"</think>\" ~ (message.content | default('', true)) %}\n        {%- else %}\n            {%- set content = message.content | default('', true) %}\n            {%- if content is string -%}\n                {%- if '<think>' not in content and '</think>' not in content -%}\n                    {%- set content = \"<think></think>\" ~ content -%}\n                {%- endif -%}\n            {%- else -%}\n                {%- set content = content -%}\n            {%- endif -%}\n        {%- endif %}\n        {%- if message.tool_calls is defined and message.tool_calls is iterable and message.tool_calls | length > 0 %}\n            {{- '<|im_start|>assistant\\n' }}\n                {%- set include_content = not (truncate_history_thinking and loop.index0 < ns.last_user_idx) %}\n                {%- if content is string and content | trim | length > 0 %}\n                    {%- if include_content %}\n                        {{- (content | trim) ~ '\\n' -}}\n                    {%- else %}\n                        {%- set c = (content | string) %}\n                        {%- if '</think>' in c %}\n                            {%- set c = c.split('</think>')[-1] %}\n                        {%- elif '<think>' in c %}\n                            {%- set c = c.split('<think>')[0] %}\n                        {%- endif %}\n                        {%- set c = \"<think></think>\" ~ c %}\n                        {%- if c | length > 0 %}\n                            {{- c ~ '\\n' -}}\n                        {%- endif %}\n                    {%- endif %}\n                {%- else %}\n                    {{- \"<think></think>\" -}}\n                {%- endif %}\n                {%- for tool_call in message.tool_calls %}\n                    {%- if tool_call.function is defined %}\n                        {%- set tool_call = tool_call.function %}\n                    {%- endif %}\n                    {{- '<tool_call>\\n<function=' ~ tool_call.name ~ '>\\n' -}}\n                        {%- if tool_call.arguments is defined %}\n                            {%- for args_name, args_value in tool_call.arguments|items %}\n                                {{- '<parameter=' ~ args_name ~ '>\\n' -}}\n                                    {%- set args_value = args_value | tojson | safe if args_value is mapping or (args_value is sequence and args_value is not string) else args_value | string %}\n                                {{- args_value ~ '\\n</parameter>\\n' -}}\n                            {%- endfor %}\n                        {%- endif %}\n                    {{- '</function>\\n</tool_call>\\n' -}}\n                {%- endfor %}\n                {{- '<|im_end|>\\n' }}\n        {%- else %}\n            {%- if not (truncate_history_thinking and loop.index0 < ns.last_user_idx) %}\n                {{- '<|im_start|>assistant\\n' ~ (content | default('', true) | string | trim) ~ '<|im_end|>\\n' }}\n            {%- else %}\n                {%- set c = (content | default('', true) | string) %}\n                {%- if '<think>' in c and '</think>' in c %}\n                    {%- set c = \"<think></think>\" ~ c.split('</think>')[-1] %}\n                {%- endif %}\n                {%- set c = c | trim %}\n                {%- if c | length > 0 %}\n                    {{- '<|im_start|>assistant\\n' ~ c ~ '<|im_end|>\\n' }}\n                {%- else %}\n                    {{- '<|im_start|>assistant\\n<|im_end|>\\n' }}\n                {%- endif %}\n            {%- endif %}\n        {%- endif %}\n    {%- elif message.role == \"user\" or message.role == \"system\" %}\n        {{- '<|im_start|>' + message.role + '\\n' }}\n        {%- set content = message.content | string %}\n        {{- content }}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.previtem and loop.previtem.role != \"tool\" %}\n            {{- '<|im_start|>user\\n' }}\n        {%- endif %}\n        {{- '<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>\\n' }}\n        {%- if not loop.last and loop.nextitem.role != \"tool\" %}\n            {{- '<|im_end|>\\n' }}\n        {%- elif loop.last %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- else %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {%- if enable_thinking %}\n        {{- '<|im_start|>assistant\\n<think>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>assistant\\n<think></think>' }}\n    {%- endif %}\n{%- endif %}",
+  "chat_template_kwargs": {
+    "enable_thinking": true
+  },
+  "compile_known_fields": true,
+  "compressed_tensors_version": "0.17.0",
+  "conditions": [
+    "dynamic_llm"
+  ],
+  "course_titles": {
+    "C_1641662": "教师职业道德与行为规范",
+    "C_1704762": "2020年公务员联考/省考笔试精讲班",
+    "C_1732839": "英语词汇记忆奥秘",
+    "C_1732845": "学前教育学",
+    "C_1737097": "小学教师升级宝典",
+    "C_1750786": "英语口语",
+    "C_1767590": "婴儿教育学",
+    "C_1776316": "阳明学概论",
+    "C_1822804": "临床中成药应用",
+    "C_1829948": "体育教学论",
+    "C_1903980": "抗美援朝精神",
+    "C_1903985": "公司并购与重组",
+    "C_1925912": "Petrophysics",
+    "C_1991780": "Introduction to Film Music",
+    "C_2063783": "International Financial Management",
+    "C_2221558": "国际商务谈判与礼仪",
+    "C_2286754": "中医内科学",
+    "C_2287011": "从创新思维到创业实践",
+    "C_682656": "自然灾害概论",
+    "C_697301": "教师职业道德",
+    "C_735164": "理工学术英语",
+    "C_735306": "人体解剖生理学",
+    "C_735336": "现代企业管理：理念、方法和工具",
+    "C_735364": "军事理论",
+    "C_737592": "创业管理四季歌：艺术思维与技术行动",
+    "C_758190": "职场“法”则",
+    "C_797404": "白酒品评与酒体设计",
+    "C_808528": "化学微观世界导论",
+    "C_845950": "高等数学",
+    "C_883372": "计算几何",
+    "C_947244": "兵棋",
+    "C_948093": "石油化工工艺学",
+    "C_948113": "现代美学",
+    "C_948259": "妇产科学",
+    "C_948293": "大学语文",
+    "C_949542": "思维创新与创造力开发"
+  },
+  "course_titles_provenance": {
+    "registry_path": "data/mooccubex_gold100_2w_v1/freeze_manifest.json",
+    "version": "course_titles_v1_20261006"
+  },
+  "cross_model_provenance": {
+    "checkpoint_repository": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
+    "note": "Infrastructure preparation only. Re-measure target-tokenizer lengths and GPU capacity; the source model's validation receipts and concurrency do not transfer.",
+    "source_model_family": "Qwen3.6-27B AWQ INT4 compressed-tensors",
+    "target_model_validated": false
+  },
+  "cuda_version": "12.9",
+  "decoding_schema_drop_keywords": [
+    "uniqueItems"
+  ],
+  "dtype": "bfloat16",
+  "engagement_instruction_version": "pr6_gold_aligned_stage1_v1",
+  "engine_options": {
+    "attention_config": {
+      "backend": "FLASHINFER",
+      "disable_flashinfer_q_quantization": true
+    },
+    "compilation_config": {
+      "cudagraph_mode": "FULL_AND_PIECEWISE"
+    },
+    "disable_log_stats": false,
+    "enable_chunked_prefill": true,
+    "enable_prefix_caching": true,
+    "enforce_eager": false,
+    "gpu_memory_utilization": 0.95,
+    "kv_cache_dtype": "auto",
+    "max_cudagraph_capture_size": 32,
+    "max_num_batched_tokens": 16384,
+    "max_num_seqs": 64,
+    "trust_remote_code": false
+  },
+  "evidence_encoding": "exercise_table_v1",
+  "experiment_revision": "crossmodel_nemotron3.5-lightning-30b-a3b-nvfp4",
+  "generation_dto_version": "learner_profile_v4_handles_v2",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "guided_backend": "xgrammar",
+  "handle_encoding_version": "local_handles_v2",
+  "max_model_len": 131072,
+  "max_tokens": 49152,
+  "message_basis": "stage1_engagement_mechanical from annotation.stage1_engagement",
+  "mode_specific_kw_constraints": true,
+  "model": "/scr/user/caoyichen/models/nemotron3.5-lightning-30b-a3b-nvfp4",
+  "model_family": "Nemotron 3.5 Lightning 30B-A3B NVFP4 (ModelOpt mixed: W4A16 NVFP4 experts, FP8 Mamba projections)",
+  "model_identity": {
+    "architectures": [
+      "NemotronHForCausalLM"
+    ],
+    "hidden_size": 2688,
+    "intermediate_size": 1856,
+    "model_family": "Nemotron 3.5 Lightning 30B-A3B NVFP4 (ModelOpt mixed: W4A16 NVFP4 experts, FP8 Mamba projections)",
+    "model_type": "nemotron_h",
+    "modelopt_layer_algos": [
+      "FP8",
+      "W4A16_NVFP4"
+    ],
+    "num_hidden_layers": 52,
+    "quant_method": "modelopt",
+    "quantization_bits": null
+  },
+  "model_profile": "nemotron3.5-lightning-30b-a3b-nvfp4",
+  "planned_sequences": 100,
+  "planned_slots": 200,
+  "prompt_path": "prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/index.json",
+  "prompt_provenance": {
+    "revision": "pr6_stage2_v8_restore_20261011"
+  },
+  "quantization": "modelopt_mixed",
+  "reasoning_delimiter": "</think>",
+  "reasoning_end_str": "</think>",
+  "reasoning_output_mode": "parser",
+  "reasoning_parser": "qwen3",
+  "reasoning_parser_plugin": null,
+  "reasoning_start_str": "<think>",
+  "repeats": 5,
+  "revision": "bee7596271d1495f6992ae224aefde4410e816b8",
+  "run_id": "qwen36_awq_gold100_v8restore_source_20261011_c32_nemotron3.5-lightning-30b-a3b-nvfp4",
+  "seed": 20261004,
+  "skip_special_tokens": false,
+  "slurm_partition": "gpu-a100",
+  "stage1_input_protocol_version": "stage1_results_v4_low_floor",
+  "temperature": 0,
+  "templates_path": "data/mooccubex_gold100_2w_v1/inputs/profiler_request_templates.jsonl",
+  "tensor_parallel_size": 1,
+  "thinking_token_budget": 16384,
+  "tokenizer": "/scr/user/caoyichen/models/nemotron3.5-lightning-30b-a3b-nvfp4",
+  "tokenizer_revision": "bee7596271d1495f6992ae224aefde4410e816b8",
+  "top_p": 1.0,
+  "torch_version": "2.13.0+cu129",
+  "transformers_version": "5.15.0",
+  "triton_version": "3.7.1",
+  "unified_runtime": {
+    "context_capacity_validated": false,
+    "gpu_validated": false,
+    "model_key": "nemotron3.5-lightning-30b-a3b-nvfp4",
+    "note": "One A100 allocation; five fresh full Gold100 workers, no MTP, max_num_seqs 24.",
+    "stage1_rule_revision": "stage1_rules_2w_v2"
+  },
+  "vllm_version": "0.28.0+cu129",
+  "xgrammar_version": "0.2.8"
+}

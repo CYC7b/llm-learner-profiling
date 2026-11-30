@@ -1,0 +1,54 @@
+{
+  "imported_stage1_modules": {
+    "learner_profiling/io.py": {
+      "actual_path": "learner_profiling/io.py"
+    },
+    "learner_profiling/assets.py": {
+      "actual_path": "learner_profiling/assets.py"
+    },
+    "learner_profiling/dynamic_cohort.py": {
+      "actual_path": "learner_profiling/dynamic_cohort.py"
+    },
+    "learner_profiling/dynamic_contracts.py": {
+      "actual_path": "learner_profiling/dynamic_contracts.py"
+    },
+    "learner_profiling/dynamic_inputs.py": {
+      "actual_path": "learner_profiling/dynamic_inputs.py"
+    },
+    "learner_profiling/rubric.py": {
+      "actual_path": "learner_profiling/rubric.py"
+    },
+    "learner_profiling/engagement_policy.py": {
+      "actual_path": "learner_profiling/engagement_policy.py"
+    },
+    "learner_profiling/annotation.py": {
+      "actual_path": "learner_profiling/annotation.py"
+    },
+    "learner_profiling/v4_profile_walker.py": {
+      "actual_path": "learner_profiling/v4_profile_walker.py"
+    },
+    "learner_profiling/evaluation.py": {
+      "actual_path": "learner_profiling/evaluation.py"
+    },
+    "learner_profiling/dynamic_evaluation.py": {
+      "actual_path": "learner_profiling/dynamic_evaluation.py"
+    },
+    "learner_profiling/evidence_encoding.py": {
+      "actual_path": "learner_profiling/evidence_encoding.py"
+    },
+    "learner_profiling/w1_prefix.py": {
+      "actual_path": "learner_profiling/w1_prefix.py"
+    },
+    "learner_profiling/dynamic_cases.py": {
+      "actual_path": "learner_profiling/dynamic_cases.py"
+    },
+    "learner_profiling/dynamic_synthetic.py": {
+      "actual_path": "learner_profiling/dynamic_synthetic.py"
+    },
+    "learner_profiling/dynamic_runner.py": {
+      "actual_path": "learner_profiling/dynamic_runner.py"
+    }
+  },
+  "new_gpu_execution": false,
+  "original_artifacts_modified": false
+}

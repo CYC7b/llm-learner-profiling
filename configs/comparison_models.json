@@ -1,0 +1,70 @@
+{
+  "selection_date": "2026-10-08",
+  "source_runtime_config": "results/pr6_preparation/qwen36_stage2_v8_restore_c32_source_20261011/runtime_config.json",
+  "additional_baselines": [
+    {
+      "profile": "gemma4-31b-it-qat-int4",
+      "repository": "google/gemma-4-31B-it-qat-w4a16-ct",
+      "revision": "52f3f65bc7a02d555763bc923bd1d9094898219d",
+      "dicc_model_dir": "/scr/user/caoyichen/models/gemma4-31b-it-qat-int4",
+      "replaces_profile": "gemma4-31b-it-int8",
+      "gpu_validated": false,
+      "selection_basis": "Replaced INT8 with official QAT INT4 for unified vLLM 0.28 benchmarking; task-quality equivalence requires separate evaluation."
+    },
+    {
+      "profile": "muse-glimmer-30b-int4",
+      "repository": "dbirks/Muse-Glimmer-30B-int4-AutoRound",
+      "revision": "7da0cde245e5478b3509511de2ccf6f171f88256",
+      "dicc_model_dir": "/scr/user/caoyichen/models/muse-glimmer-30b-int4",
+      "replaces_profile": "muse-glimmer-30b-int8",
+      "gpu_validated": false,
+      "selection_basis": "Replaced INT8 with INT4 for unified vLLM 0.28 benchmarking; task-quality equivalence requires separate evaluation."
+    },
+    {
+      "profile": "qwen3.8-27b-awq-int4",
+      "repository": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+      "revision": "6e134bae811fb5adac50ee042ae5f029ac6779aa",
+      "dicc_model_dir": "/scr/user/caoyichen/models/qwen3.8-27b-awq-int4",
+      "replaces_profile": "qwen3.8-27b-gsq-rco-iq3_s",
+      "gpu_validated": false,
+      "keep_replaced_checkpoint": true,
+      "selection_basis": "Replaced IQ3_S with native AWQ INT4 on 2026-10-08 for the unified vLLM environment; historical checkpoint metadata and configs retained."
+    }
+  ],
+  "keep_historical_checkpoints": false,
+  "keep_historical_metadata": true,
+  "retired_checkpoint_profiles": [
+    "gemma4-31b-it-int8",
+    "muse-glimmer-30b-int8",
+    "granite4.2-30b-fp8",
+    "qwen3.6-27b-w8a16-gptq"
+  ],
+  "kv_cache_policy": "Inherit the source runtime's FP8 KV dtype; do not silently convert to BF16 or a different inference backend.",
+  "primary_baseline": {
+    "profile": "qwen3.6-27b-awq-int4",
+    "repository": "cyankiwi/Qwen3.6-27B-AWQ-INT4",
+    "revision": "e5cc0400fb2403c437c2c40a7c52fb5ae93fda18",
+    "dicc_model_dir": "/scr/user/caoyichen/models/qwen3.6-27b-awq-int4",
+    "replaces_profile": "qwen3.6-27b-w8a16-gptq",
+    "gpu_validated": false,
+    "selection_basis": "Replaced the original Qwen3.6 INT8 checkpoint with AWQ INT4 for unified vLLM 0.28 benchmarking; profiling-task quality is evaluated separately."
+  },
+  "historical_baselines": [
+    {
+      "profile": "qwen3.8-27b-gsq-rco-iq3_s",
+      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "revision": "d562806dbafae37109975e970aae91b43e73b440",
+      "filename": "Qwen3.8-27B-GSQ-RCO-IQ3_S.gguf",
+      "bytes": 11771546784,
+      "projector_filename": "mmproj-Qwen3.8-27B-BF16.gguf",
+      "projector_bytes": 931146528,
+      "average_bits_per_weight": 3.5,
+      "tokenizer_repository": "Qwen/Qwen3.8-27B",
+      "tokenizer_revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+      "dicc_model_dir": "/scr/user/caoyichen/models/qwen3.8-27b-gsq-rco-iq3_s",
+      "replaces_profile": "granite4.2-30b-fp8",
+      "gpu_validated": false,
+      "quality_evidence": "Publisher reports near-BF16 results on listed benchmarks; equivalence on the profiling task has not been established."
+    }
+  ]
+}

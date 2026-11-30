@@ -1,0 +1,76 @@
+{
+  "attention": "FLASHINFER (0.6.16.post3), FP8 E5M2 KV",
+  "dicc_cpu_gates": {
+    "preflight": true,
+    "verify": true
+  },
+  "elapsed": "05:02:29",
+  "ended_at": "2026-10-13T20:00:08+08:00",
+  "exit_code": "0:0",
+  "global_concurrency": 64,
+  "gpus": "1x A100",
+  "job_id": 485521,
+  "measured": {
+    "comparison_pp": {
+      "vs_483785_qwen_v8": {
+        "engagement": -4.2,
+        "kw_exact": -1.2,
+        "mastery": -0.4,
+        "operations_strict": -1.2
+      },
+      "vs_484681_gemma_v8": {
+        "engagement": 1.8,
+        "kw_exact": 1.6,
+        "mastery": 1.0,
+        "operations_strict": 1.6
+      },
+      "vs_485390_gptoss": {
+        "engagement": 34.0,
+        "kw_exact": 39.4,
+        "mastery": 29.6,
+        "operations_strict": 39.4
+      }
+    },
+    "engine_setup_seconds": 442,
+    "failure_codes": {
+      "candidate_decision_inconsistent": 2
+    },
+    "five_round_mean_sequence_metrics": {
+      "engagement": 0.88,
+      "kw_exact": 0.972,
+      "mastery": 0.996,
+      "operations_strict": 0.972
+    },
+    "five_round_mean_slot_metrics": {
+      "engagement": 0.938,
+      "kw_joint": 0.984,
+      "mastery": 0.998
+    },
+    "generation_exit": "os._exit(0) after complete generation; no non-daemon threads; watchdog not needed",
+    "generation_wall_seconds": 17323,
+    "output_tokens_per_second": 218.9,
+    "slots": {
+      "schema_failure": 2,
+      "success": 998
+    },
+    "vllm": {
+      "generation_tokens": 3791727,
+      "num_preemptions": 0,
+      "prompt_tokens_cached": 3375120
+    }
+  },
+  "next_round_release_threshold": 63,
+  "node": "gpu06",
+  "package": "/scr/user/caoyichen/profiling_runs/muse30b_v8_c64_async_5x_20261013",
+  "partition": "gpu-a100",
+  "policy": "configs/formal_repeats_policy.json (v3)",
+  "qos": "long",
+  "reasoning_strength": "high",
+  "require_evidence_refs": true,
+  "run_output": "results/phase2_dynamic/muse30b_int4_gold100_v8_c64_async_5x_20261013",
+  "started_at": "2026-10-13T14:57:39+08:00",
+  "state": "COMPLETED",
+  "state_at_submission": "PENDING (Priority)",
+  "submitted_at": "2026-10-13T13:12+08:00",
+  "walltime": "12:00:00"
+}

@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dissertation.local/schemas/learner_profile_v4/concept_catalogue.schema.json",
+  "title": "Course concept catalogue snapshot visible at one timepoint",
+  "description": "Spec 5.2 and 6: course-qualified chapter/concept/skill_cluster identities describing what the material covers. It never states who has a weakness, and Ticket 24 owns its content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalogue_version",
+    "course_id",
+    "as_of_time",
+    "items",
+    "proposals"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "concept_catalogue_v1"
+    },
+    "catalogue_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "course_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of_time": {
+      "description": "Snapshot boundary. W2 may add items; it must not backfill the W1 snapshot.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/catalogueItem"
+      },
+      "uniqueItems": true
+    },
+    "proposals": {
+      "description": "Refinements not covered by the frozen catalogue. Not canonical, never scored as a weakness item.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/proposal"
+      },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "itemId": {
+      "description": "prefix:course_id:local_name. Spec 6 forbids an unqualified label shared across courses.",
+      "type": "string",
+      "pattern": "^(ch|cn|sk):[^:]+:.+$",
+      "not": {
+        "pattern": ":__unmapped__$"
+      }
+    },
+    "granularity": {
+      "enum": [
+        "chapter",
+        "concept",
+        "skill_cluster"
+      ]
+    },
+    "catalogueItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "granularity",
+        "label_text",
+        "definition",
+        "source_chapter_ids",
+        "parent_item_ids",
+        "aliases",
+        "mapping_basis"
+      ],
+      "properties": {
+        "item_id": {
+          "$ref": "#/$defs/itemId"
+        },
+        "granularity": {
+          "$ref": "#/$defs/granularity"
+        },
+        "label_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_chapter_ids": {
+          "description": "May be empty when the material has no chapter mapping; spec 11.1 keeps those separate instead of assigning a chapter.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/itemId"
+          },
+          "uniqueItems": true
+        },
+        "parent_item_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/itemId"
+          },
+          "uniqueItems": true
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "mapping_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lineage": {
+          "$ref": "#/$defs/catalogueLineage"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "granularity"
+            ],
+            "properties": {
+              "granularity": {
+                "const": "chapter"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "item_id": {
+                "pattern": "^ch:"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "granularity"
+            ],
+            "properties": {
+              "granularity": {
+                "const": "concept"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "item_id": {
+                "pattern": "^cn:"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "granularity"
+            ],
+            "properties": {
+              "granularity": {
+                "const": "skill_cluster"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "item_id": {
+                "pattern": "^sk:"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "catalogueLineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "introduced_in_catalogue_version",
+        "replaces_item_ids"
+      ],
+      "properties": {
+        "introduced_in_catalogue_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replaces_item_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/itemId"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposal_id",
+        "proposed_label_text",
+        "granularity",
+        "source_chapter_ids",
+        "reason",
+        "canonical"
+      ],
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposed_label_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "granularity": {
+          "$ref": "#/$defs/granularity"
+        },
+        "source_chapter_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/itemId"
+          },
+          "uniqueItems": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical": {
+          "const": false
+        }
+      }
+    }
+  }
+}

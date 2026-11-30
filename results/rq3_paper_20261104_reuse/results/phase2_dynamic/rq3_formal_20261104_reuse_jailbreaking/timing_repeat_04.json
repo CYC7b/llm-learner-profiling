@@ -1,0 +1,1 @@
+{"cached_prompt_tokens": 3596992, "complete": true, "engine_reused": true, "output_tokens": 3578798, "prompt_tokens": 5751625, "records": 500, "repeat": 4, "repeat_wall_seconds": 6908.361107740086, "request_seconds_sum": 199700.14777040388, "requests": 500, "terminal_status": {"success": 500}}

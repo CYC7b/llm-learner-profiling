@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dissertation.local/schemas/learner_profile_v4/window_availability.schema.json",
+  "title": "Planned timepoint placeholder with its observation status",
+  "description": "Spec 2.3 and 7: a planned timepoint slot. It carries no evidence and no statistics, so it can never be submitted as a runnable request. Planned slots and runnable requests are counted separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sequence_id",
+    "annotation_item",
+    "update_index",
+    "learner_id",
+    "course_id",
+    "window_id",
+    "window_start",
+    "window_end",
+    "as_of_time",
+    "is_anchor",
+    "selection_direction",
+    "observation_status",
+    "event_arrays_present",
+    "evidence_event_count",
+    "problem_accuracy",
+    "gaps",
+    "runnable_request"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "window_availability_v1"
+    },
+    "sequence_id": {
+      "$ref": "observation_evidence.schema.json#/$defs/sequenceId"
+    },
+    "annotation_item": {
+      "$ref": "observation_evidence.schema.json#/$defs/annotationItem"
+    },
+    "update_index": {
+      "$ref": "observation_evidence.schema.json#/$defs/updateIndex"
+    },
+    "learner_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "course_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "window_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "window_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "as_of_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_anchor": {
+      "type": "boolean"
+    },
+    "selection_direction": {
+      "enum": [
+        "forward_nonempty",
+        "backward_nonempty",
+        "forward_empty",
+        "backward_empty"
+      ]
+    },
+    "observation_status": {
+      "$ref": "observation_evidence.schema.json#/$defs/observationStatus"
+    },
+    "event_arrays_present": {
+      "description": "Ticket 22: a missing array is not an empty array.",
+      "type": "boolean"
+    },
+    "evidence_event_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "cache_event_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "raw_unextracted_event_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "problem_accuracy": {
+      "description": "Spec 2.3: an empty or unknown week keeps null, never 0.",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "runnable_request": {
+      "description": "A placeholder is a slot, not a request. Ticket 25 emits the request separately under llm_profiler_input_v4.",
+      "const": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "observation_status"
+        ],
+        "properties": {
+          "observation_status": {
+            "const": "observed_nonempty"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_arrays_present": {
+            "const": true
+          },
+          "evidence_event_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "gaps": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "observation_status"
+        ],
+        "properties": {
+          "observation_status": {
+            "const": "observed_empty"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_arrays_present": {
+            "const": true
+          },
+          "evidence_event_count": {
+            "const": 0
+          },
+          "problem_accuracy": {
+            "type": "null"
+          },
+          "gaps": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "observation_status"
+        ],
+        "properties": {
+          "observation_status": {
+            "const": "coverage_unknown"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "problem_accuracy": {
+            "type": "null"
+          },
+          "gaps": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "policy_id": "engagement_rubric_v2",
+  "stage1_rule_policy": "stage1_rules_2w_v2",
+  "prompt": "prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/index.json",
+  "dynamic_prompt_bank": "prompts/clean_profiler_dynamic_pr6_stage2_v8_restore/index.json",
+  "fixtures": "prompts/fixtures/dynamic_profiler_cases_v1.jsonl",
+  "dynamic_fixtures": "prompts/fixtures/dynamic_profiler_cases_v1.jsonl",
+  "synthetic_case_count": 21
+}

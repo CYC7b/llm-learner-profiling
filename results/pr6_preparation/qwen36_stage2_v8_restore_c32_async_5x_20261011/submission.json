@@ -1,0 +1,50 @@
+{
+  "dicc_cpu_gates": {
+    "preflight": true,
+    "verify": true
+  },
+  "elapsed": "04:37:52",
+  "ended_at": "2026-10-11T07:02:00+08:00",
+  "exit_code": "0:0",
+  "global_concurrency": 32,
+  "gpus": "1x A100",
+  "job_id": 483785,
+  "measured": {
+    "engine_setup_seconds": 467,
+    "five_round_mean_sequence_metrics": {
+      "engagement": 0.922,
+      "kw_exact": 0.984,
+      "mastery": 1.0,
+      "operations_strict": 0.984
+    },
+    "five_round_mean_slot_metrics": {
+      "engagement": 0.96,
+      "kw_canonical_f1": 0.997,
+      "kw_joint": 0.991
+    },
+    "generation_wall_seconds": 16002,
+    "remaining_errors": {
+      "engagement_slot_errors": 40,
+      "kw_slot_errors": 9
+    },
+    "slots": {
+      "success": 1000
+    },
+    "vllm": {
+      "generation_tokens": 8031187,
+      "num_preemptions": 0,
+      "prompt_tokens_cached": 3073280
+    }
+  },
+  "next_round_release_threshold": 31,
+  "node": "gpu07",
+  "package": "/scr/user/caoyichen/profiling_runs/qwen36_stage2_v8_restore_c32_async_5x_20261011",
+  "partition": "gpu-a100",
+  "policy": "single_engine_async_5x_v3",
+  "run_output": "results/phase2_dynamic/qwen36_awq_gold100_v8restore_c32_async_5x_20261011",
+  "started_at": "2026-10-11T02:24:08+08:00",
+  "state": "COMPLETED",
+  "state_at_submission": "PENDING (Resources)",
+  "submitted_at": "2026-10-11T02:16+08:00",
+  "walltime": "05:00:00"
+}

@@ -1,0 +1,63 @@
+{
+  "attention": "TRITON_ATTN",
+  "dicc_cpu_gates": {
+    "preflight": true,
+    "verify": true
+  },
+  "elapsed": "07:51:29",
+  "ended_at": "2026-10-12T09:17:06+08:00",
+  "exit_code": "0:0",
+  "global_concurrency": 48,
+  "gpus": "1x A100",
+  "job_id": 484681,
+  "measured": {
+    "comparison_pp": {
+      "vs_483785_qwen_v8": {
+        "engagement": -6.0,
+        "kw_exact": -2.8,
+        "mastery": -1.4,
+        "operations_strict": -2.8
+      }
+    },
+    "engine_setup_seconds": 467,
+    "five_round_mean_sequence_metrics": {
+      "engagement": 0.862,
+      "kw_exact": 0.956,
+      "mastery": 0.986,
+      "operations_strict": 0.956
+    },
+    "five_round_mean_slot_metrics": {
+      "engagement": 0.929,
+      "kw_canonical_f1": 0.988,
+      "kw_joint": 0.971
+    },
+    "generation_wall_seconds": 27341,
+    "output_tokens_per_second": 149.9,
+    "parse_failure": "repeat_01 DY096_W1: empty_or_truncated (output ran to 23006 lines without closing the JSON)",
+    "schema_failure_rate": 0.0,
+    "slots": {
+      "parse_failure": 1,
+      "success": 999
+    },
+    "vllm": {
+      "generation_tokens": 4097623,
+      "num_preemptions": 34,
+      "prompt_tokens_cached": 2983424
+    }
+  },
+  "next_round_release_threshold": 47,
+  "node": "gpu07",
+  "package": "/scr/user/caoyichen/profiling_runs/gemma4_v8_c48_async_5x_20261012",
+  "partition": "gpu-a100",
+  "policy": "single_engine_async_5x_v3",
+  "qos": "long",
+  "qos_note": "normal QoS caps jobs at 08:00:00; the 12h limit needs the long QoS (same priority weight)",
+  "rejected_first_attempt": "sbatch under normal QoS: QOSMaxWallDurationPerJobLimit",
+  "require_evidence_refs": true,
+  "run_output": "results/phase2_dynamic/gemma4_31b_qat_int4_gold100_v8_c48_async_5x_20261012",
+  "started_at": "2026-10-12T01:25:37+08:00",
+  "state": "COMPLETED",
+  "state_at_submission": "PENDING (Resources)",
+  "submitted_at": "2026-10-12T01:19+08:00",
+  "walltime": "12:00:00"
+}

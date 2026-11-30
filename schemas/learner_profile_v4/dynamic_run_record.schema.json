@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dissertation.local/schemas/learner_profile_v4/dynamic_run_record.schema.json",
+  "title": "Terminal run envelope for one condition and one timepoint",
+  "description": "Spec 10: exactly one canonical record per (condition_id, sequence_id, update_index), including failures that may not appear among the strict profiles. A missing or duplicated envelope stops evaluation instead of shrinking a denominator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "condition_id",
+    "sequence_id",
+    "update_index",
+    "annotation_item",
+    "update_mode",
+    "terminal_status",
+    "canonical_attempt",
+    "attempt_count",
+    "raw_output",
+    "reasoning_text",
+    "answer_channel_text",
+    "profile",
+    "failure",
+    "history_reconstruction"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "dynamic_run_record_v1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "condition_id": {
+      "$ref": "observation_evidence.schema.json#/$defs/conditionId"
+    },
+    "sequence_id": {
+      "$ref": "observation_evidence.schema.json#/$defs/sequenceId"
+    },
+    "update_index": {
+      "$ref": "observation_evidence.schema.json#/$defs/updateIndex"
+    },
+    "annotation_item": {
+      "$ref": "observation_evidence.schema.json#/$defs/annotationItem"
+    },
+    "update_mode": {
+      "$ref": "observation_evidence.schema.json#/$defs/updateMode"
+    },
+    "terminal_status": {
+      "enum": [
+        "success",
+        "runtime_failure",
+        "parse_failure",
+        "schema_failure",
+        "dependency_failure"
+      ]
+    },
+    "canonical_attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "attempt_count": {
+      "description": "Spec 10: at most three attempts, and only an explicit infrastructure failure may be retried.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "raw_output": {
+      "description": "Spec 9.2: the complete original generation, kept even when the answer channel was truncated.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reasoning_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "answer_channel_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "profile": {
+      "oneOf": [
+        {
+          "$ref": "learner_profile_v4.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "failure": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/failure"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "history_reconstruction": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "upstream_annotation_item": {
+          "$ref": "observation_evidence.schema.json#/$defs/annotationItem"
+        },
+        "details": {}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "terminal_status"
+        ],
+        "properties": {
+          "terminal_status": {
+            "const": "success"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "$ref": "learner_profile_v4.schema.json"
+          },
+          "failure": {
+            "type": "null"
+          },
+          "raw_output": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "profile": {
+            "type": "null"
+          },
+          "failure": {
+            "$ref": "#/$defs/failure"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "update_mode"
+        ],
+        "properties": {
+          "update_mode": {
+            "const": "history_reconstruction"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "history_reconstruction": {
+            "const": true
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "history_reconstruction": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "update_index"
+        ],
+        "properties": {
+          "update_index": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "annotation_item": {
+            "pattern": "_W1$"
+          },
+          "update_mode": {
+            "const": "initial"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "annotation_item": {
+            "pattern": "_W2$"
+          }
+        }
+      }
+    }
+  ]
+}

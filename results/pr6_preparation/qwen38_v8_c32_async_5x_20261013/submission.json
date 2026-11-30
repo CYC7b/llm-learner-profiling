@@ -1,0 +1,66 @@
+{
+  "attention": "FLASHINFER (0.6.16.post3), FP8 E5M2 KV",
+  "dicc_cpu_gates": {
+    "preflight": true,
+    "verify": true
+  },
+  "elapsed": "06:52:08",
+  "enable_thinking": true,
+  "ended_at": "2026-10-14T03:39:02+08:00",
+  "exit_code": "0:0",
+  "global_concurrency": 32,
+  "gpus": "1x A100",
+  "job_id": 485789,
+  "measured": {
+    "comparison_pp": {
+      "vs_483785_qwen36_v8": {
+        "engagement": -2.2,
+        "kw_exact": -1.0,
+        "mastery": -1.0,
+        "operations_strict": -1.0
+      },
+      "vs_485521_muse": {
+        "engagement": 2.0,
+        "kw_exact": 0.2,
+        "mastery": -0.6,
+        "operations_strict": 0.2
+      }
+    },
+    "engine_setup_seconds": 543,
+    "five_round_mean_sequence_metrics": {
+      "engagement": 0.9,
+      "kw_exact": 0.974,
+      "mastery": 0.99,
+      "operations_strict": 0.974
+    },
+    "five_round_mean_slot_metrics": {
+      "engagement": 0.949,
+      "kw_joint": 0.984,
+      "mastery": 0.995
+    },
+    "generation_exit": "os._exit(0) after complete generation; no non-daemon threads",
+    "generation_wall_seconds": 23888,
+    "output_tokens_per_second": 414.7,
+    "slots": {
+      "success": 1000
+    },
+    "vllm": {
+      "generation_tokens": 9906545,
+      "num_preemptions": 0,
+      "prompt_tokens_cached": 3073280
+    }
+  },
+  "next_round_release_threshold": 31,
+  "node": "gpu06",
+  "package": "/scr/user/caoyichen/profiling_runs/qwen38_v8_c32_async_5x_20261013",
+  "partition": "gpu-a100",
+  "policy": "configs/formal_repeats_policy.json (v3)",
+  "qos": "normal",
+  "require_evidence_refs": true,
+  "run_output": "results/phase2_dynamic/qwen38_awq_gold100_v8_c32_async_5x_20261013",
+  "started_at": "2026-10-13T20:46:54+08:00",
+  "state": "COMPLETED",
+  "state_at_submission": "PENDING (Resources)",
+  "submitted_at": "2026-10-13T20:48+08:00",
+  "walltime": "08:00:00"
+}

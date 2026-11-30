@@ -1,0 +1,733 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dissertation.local/schemas/learner_profile_v4/learner_profile_v4.schema.json",
+  "title": "Dynamic clean learner profile at one timepoint",
+  "description": "Spec 5 and 7: engagement and mastery for the current week, knowledge weakness as the state up to as_of_time, plus the update records that make state and operations mutually checkable. Extra keys are rejected here, not waived by a prompt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_scope",
+    "update_mode",
+    "previous_profile_provenance",
+    "engagement",
+    "mastery",
+    "knowledge_weakness",
+    "kw_update_records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "learner_profile_v4"
+    },
+    "profile_scope": {
+      "$ref": "#/$defs/dynamicScope"
+    },
+    "update_mode": {
+      "$ref": "observation_evidence.schema.json#/$defs/updateMode"
+    },
+    "previous_profile_provenance": {
+      "$ref": "#/$defs/previousProfileProvenance"
+    },
+    "engagement": {
+      "$ref": "#/$defs/engagement"
+    },
+    "mastery": {
+      "$ref": "#/$defs/mastery"
+    },
+    "knowledge_weakness": {
+      "$ref": "#/$defs/knowledgeWeakness"
+    },
+    "kw_update_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/kwUpdateRecord"
+      },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "dynamicScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "learner_id",
+        "course_id",
+        "sequence_id",
+        "annotation_item",
+        "update_index",
+        "window_id",
+        "window_start",
+        "window_end",
+        "as_of_time"
+      ],
+      "properties": {
+        "learner_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "course_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence_id": {
+          "$ref": "observation_evidence.schema.json#/$defs/sequenceId"
+        },
+        "annotation_item": {
+          "$ref": "observation_evidence.schema.json#/$defs/annotationItem"
+        },
+        "update_index": {
+          "$ref": "observation_evidence.schema.json#/$defs/updateIndex"
+        },
+        "window_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "window_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "window_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "as_of_time": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "previousProfileProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "previous_update_index"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "none",
+            "same_condition_previous_profile"
+          ]
+        },
+        "previous_update_index": {
+          "oneOf": [
+            {
+              "$ref": "observation_evidence.schema.json#/$defs/updateIndex"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "source"
+            ],
+            "properties": {
+              "source": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "previous_update_index": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "previous_update_index": {
+                "$ref": "observation_evidence.schema.json#/$defs/updateIndex"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "not_applicable"
+      ]
+    },
+    "currentWeekAttribute": {
+      "description": "Spec 3.1: engagement and mastery describe the current 7 days. Their refs may not reach into history; the reference-scope check enforces that against the request.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "confidence",
+        "rationale",
+        "evidence_refs"
+      ],
+      "properties": {
+        "level": {
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "$ref": "observation_evidence.schema.json#/$defs/eventRefs"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "level"
+            ],
+            "properties": {
+              "level": {
+                "const": "insufficient_evidence"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "confidence": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "confidence": {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "engagement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/currentWeekAttribute"
+        },
+        {
+          "properties": {
+            "level": {
+              "enum": [
+                "very_low",
+                "low",
+                "moderate",
+                "high",
+                "very_high",
+                "insufficient_evidence"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "mastery": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/currentWeekAttribute"
+        },
+        {
+          "properties": {
+            "level": {
+              "enum": [
+                "low",
+                "moderate",
+                "high",
+                "insufficient_evidence"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "activeWeaknessItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "label_text",
+        "granularity",
+        "source_chapter_ids",
+        "confidence",
+        "rationale",
+        "support_refs",
+        "counter_evidence_refs",
+        "last_supported_at",
+        "carried_without_new_evidence",
+        "lineage"
+      ],
+      "properties": {
+        "item_id": {
+          "$ref": "concept_catalogue.schema.json#/$defs/itemId"
+        },
+        "label_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "granularity": {
+          "$ref": "concept_catalogue.schema.json#/$defs/granularity"
+        },
+        "source_chapter_ids": {
+          "description": "Spec 11.1: an item with no chapter mapping keeps an empty list instead of being assigned a chapter.",
+          "type": "array",
+          "items": {
+            "$ref": "concept_catalogue.schema.json#/$defs/itemId"
+          },
+          "uniqueItems": true
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "support_refs": {
+          "allOf": [
+            {
+              "$ref": "observation_evidence.schema.json#/$defs/eventRefs"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "counter_evidence_refs": {
+          "$ref": "observation_evidence.schema.json#/$defs/eventRefs"
+        },
+        "last_supported_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "carried_without_new_evidence": {
+          "description": "Spec 3.3: kept without relevant new evidence. It is not a claim that the weakness was re-confirmed this week.",
+          "type": "boolean"
+        },
+        "lineage": {
+          "$ref": "#/$defs/lineage"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "granularity"
+            ],
+            "properties": {
+              "granularity": {
+                "const": "chapter"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "item_id": {
+                "pattern": "^ch:"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "granularity"
+            ],
+            "properties": {
+              "granularity": {
+                "const": "concept"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "item_id": {
+                "pattern": "^cn:"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "granularity"
+            ],
+            "properties": {
+              "granularity": {
+                "const": "skill_cluster"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "item_id": {
+                "pattern": "^sk:"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "refined_from",
+        "parent_item_ids"
+      ],
+      "properties": {
+        "refined_from": {
+          "description": "Spec 5.2: refinement is a granularity change, never evidence that the earlier difficulty was resolved.",
+          "type": "array",
+          "items": {
+            "$ref": "concept_catalogue.schema.json#/$defs/itemId"
+          },
+          "uniqueItems": true
+        },
+        "parent_item_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "concept_catalogue.schema.json#/$defs/itemId"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "knowledgeWeakness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "rationale",
+        "evidence_refs",
+        "examined_scope",
+        "active_items"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "identified",
+            "no_observed_weakness",
+            "insufficient_evidence"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "$ref": "observation_evidence.schema.json#/$defs/eventRefs"
+        },
+        "examined_scope": {
+          "description": "Spec 3.3: no_observed_weakness must disclose what was examined; it is not proof of no weakness.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "active_items": {
+          "description": "Spec 5.5: resolved items live in the update records only, never here.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/activeWeaknessItem"
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "identified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "active_items": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "active_items": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "no_observed_weakness"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "examined_scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kwUpdateRecord": {
+      "description": "Spec 5.5: at least added, persisted, refined and resolved, with prior_inference_correction kept separate from learner recovery.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "source_item_ids",
+        "target_item_ids",
+        "reason",
+        "support_refs",
+        "counter_evidence_refs"
+      ],
+      "properties": {
+        "operation": {
+          "enum": [
+            "added",
+            "persisted",
+            "refined",
+            "resolved",
+            "prior_inference_correction"
+          ]
+        },
+        "source_item_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "concept_catalogue.schema.json#/$defs/itemId"
+          },
+          "uniqueItems": true
+        },
+        "target_item_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "concept_catalogue.schema.json#/$defs/itemId"
+          },
+          "uniqueItems": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "support_refs": {
+          "$ref": "observation_evidence.schema.json#/$defs/eventRefs"
+        },
+        "counter_evidence_refs": {
+          "$ref": "observation_evidence.schema.json#/$defs/eventRefs"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "operation"
+            ],
+            "properties": {
+              "operation": {
+                "const": "added"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_item_ids": {
+                "maxItems": 0
+              },
+              "target_item_ids": {
+                "minItems": 1
+              },
+              "support_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "operation"
+            ],
+            "properties": {
+              "operation": {
+                "enum": [
+                  "persisted",
+                  "refined"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_item_ids": {
+                "minItems": 1
+              },
+              "target_item_ids": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "operation"
+            ],
+            "properties": {
+              "operation": {
+                "const": "resolved"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_item_ids": {
+                "minItems": 1
+              },
+              "target_item_ids": {
+                "maxItems": 0
+              },
+              "counter_evidence_refs": {
+                "description": "Spec 5.4: removal requires directly relevant counter-evidence. Silence, an easier correct answer or no further attempt is not enough.",
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "operation"
+            ],
+            "properties": {
+              "operation": {
+                "const": "prior_inference_correction"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_item_ids": {
+                "minItems": 1
+              },
+              "target_item_ids": {
+                "maxItems": 0
+              },
+              "counter_evidence_refs": {
+                "description": "The earlier state lacked original support; there is no counter-evidence to cite and this is not learner recovery.",
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "profile_scope"
+        ],
+        "properties": {
+          "profile_scope": {
+            "required": [
+              "update_index"
+            ],
+            "properties": {
+              "update_index": {
+                "const": 1
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "update_mode": {
+            "const": "initial"
+          },
+          "previous_profile_provenance": {
+            "properties": {
+              "source": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "update_mode"
+        ],
+        "properties": {
+          "update_mode": {
+            "const": "state_inheritance"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_profile_provenance": {
+            "properties": {
+              "source": {
+                "const": "same_condition_previous_profile"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "previous_profile_provenance": {
+            "properties": {
+              "source": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

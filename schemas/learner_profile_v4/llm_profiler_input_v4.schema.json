@@ -1,0 +1,498 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dissertation.local/schemas/learner_profile_v4/llm_profiler_input_v4.schema.json",
+  "title": "Runnable dynamic profiler request for one timepoint",
+  "description": "Spec 3.2 and 7: current-week observation, the full historical raw ledger, the previous model profile, and the catalogue visible at this timepoint. Gold labels, human rationales and review metadata have no key here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sequence_id",
+    "annotation_item",
+    "update_index",
+    "condition_id",
+    "update_mode",
+    "as_of_time",
+    "observation_status",
+    "profile_scope",
+    "observed_evidence",
+    "deterministic_statistics",
+    "history_evidence",
+    "previous_profile",
+    "upstream_failure",
+    "concept_catalogue",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "llm_profiler_input_v4"
+    },
+    "sequence_id": {
+      "$ref": "observation_evidence.schema.json#/$defs/sequenceId"
+    },
+    "annotation_item": {
+      "$ref": "observation_evidence.schema.json#/$defs/annotationItem"
+    },
+    "update_index": {
+      "$ref": "observation_evidence.schema.json#/$defs/updateIndex"
+    },
+    "condition_id": {
+      "$ref": "observation_evidence.schema.json#/$defs/conditionId"
+    },
+    "update_mode": {
+      "$ref": "observation_evidence.schema.json#/$defs/updateMode"
+    },
+    "as_of_time": {
+      "description": "Spec 2.1: as_of_time(Wt) = end(Wt).",
+      "type": "string",
+      "format": "date-time"
+    },
+    "observation_status": {
+      "description": "Spec 7: a coverage_unknown slot stays a placeholder and is not expressible as a request.",
+      "$ref": "observation_evidence.schema.json#/$defs/observedStatus"
+    },
+    "profile_scope": {
+      "$ref": "observation_evidence.schema.json#/$defs/profileScope"
+    },
+    "observed_evidence": {
+      "$ref": "observation_evidence.schema.json#/$defs/evidence"
+    },
+    "deterministic_statistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current_window"
+      ],
+      "properties": {
+        "current_window": {
+          "$ref": "observation_evidence.schema.json#/$defs/windowStatistics"
+        }
+      }
+    },
+    "history_evidence": {
+      "description": "Spec 3.2: the complete earlier raw evidence, including single errors that never became a weakness and correct performances. A summary of previous weaknesses is not a substitute.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/historyLedger"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "previous_profile": {
+      "description": "Spec 3.2: the same condition's own verified profile, never G1.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/previousProfile"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "upstream_failure": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/upstreamFailure"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "concept_catalogue": {
+      "$ref": "concept_catalogue.schema.json"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    }
+  },
+  "$defs": {
+    "historyLedger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "windows"
+      ],
+      "properties": {
+        "windows": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "observation_evidence.schema.json#/$defs/observedWindow"
+          }
+        }
+      }
+    },
+    "previousProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "provenance"
+      ],
+      "properties": {
+        "profile": {
+          "$ref": "learner_profile_v4.schema.json"
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "condition_id",
+            "sequence_id",
+            "update_index",
+            "run_record_id"
+          ],
+          "properties": {
+            "source": {
+              "description": "The only admissible origin. There is no key for a human reference, so G1 cannot be injected here.",
+              "const": "same_condition_previous_profile"
+            },
+            "condition_id": {
+              "$ref": "observation_evidence.schema.json#/$defs/conditionId"
+            },
+            "sequence_id": {
+              "$ref": "observation_evidence.schema.json#/$defs/sequenceId"
+            },
+            "update_index": {
+              "$ref": "observation_evidence.schema.json#/$defs/updateIndex"
+            },
+            "run_record_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "upstreamFailure": {
+      "description": "Spec 3.3: why dynamic_llm fell back to rebuilding from raw history instead of inheriting state.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "failed_update_index",
+        "terminal_status",
+        "code",
+        "message"
+      ],
+      "properties": {
+        "failed_update_index": {
+          "$ref": "observation_evidence.schema.json#/$defs/updateIndex"
+        },
+        "terminal_status": {
+          "enum": [
+            "runtime_failure",
+            "parse_failure",
+            "schema_failure",
+            "semantic_failure",
+            "dependency_failure"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "builder_version",
+        "contains_human_reference"
+      ],
+      "properties": {
+        "builder_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contains_human_reference": {
+          "description": "Declared invariant. The operative guarantee is the closed key set: no reference, rationale or review field is expressible in this contract.",
+          "const": false
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "update_index"
+        ],
+        "properties": {
+          "update_index": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "update_mode": {
+            "const": "initial"
+          },
+          "annotation_item": {
+            "pattern": "_W1$"
+          },
+          "history_evidence": {
+            "type": "null"
+          },
+          "previous_profile": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "update_mode": {
+            "enum": [
+              "state_inheritance",
+              "history_reconstruction",
+              "stateless",
+              "raw_history_rebuild"
+            ]
+          },
+          "annotation_item": {
+            "pattern": "_W2$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "update_mode"
+        ],
+        "properties": {
+          "update_mode": {
+            "const": "state_inheritance"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_profile": {
+            "$ref": "#/$defs/previousProfile"
+          },
+          "history_evidence": {
+            "$ref": "#/$defs/historyLedger"
+          },
+          "upstream_failure": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "update_mode"
+        ],
+        "properties": {
+          "update_mode": {
+            "const": "history_reconstruction"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_profile": {
+            "type": "null"
+          },
+          "history_evidence": {
+            "$ref": "#/$defs/historyLedger"
+          },
+          "upstream_failure": {
+            "$ref": "#/$defs/upstreamFailure"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "upstream_failure": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "update_mode"
+        ],
+        "properties": {
+          "update_mode": {
+            "const": "raw_history_rebuild"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_profile": {
+            "type": "null"
+          },
+          "history_evidence": {
+            "$ref": "#/$defs/historyLedger"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "update_mode"
+        ],
+        "properties": {
+          "update_mode": {
+            "const": "stateless"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_profile": {
+            "type": "null"
+          },
+          "history_evidence": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "condition_id"
+        ],
+        "properties": {
+          "condition_id": {
+            "const": "dynamic_llm"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "update_mode": {
+            "enum": [
+              "initial",
+              "state_inheritance",
+              "history_reconstruction"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "condition_id"
+        ],
+        "properties": {
+          "condition_id": {
+            "const": "history_rebuild_llm"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "update_mode": {
+            "enum": [
+              "initial",
+              "raw_history_rebuild"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "condition_id"
+        ],
+        "properties": {
+          "condition_id": {
+            "enum": [
+              "stateless_llm",
+              "stage1_rules"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "update_mode": {
+            "enum": [
+              "initial",
+              "stateless"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "observation_status"
+        ],
+        "properties": {
+          "observation_status": {
+            "const": "observed_empty"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observed_evidence": {
+            "properties": {
+              "text_events": {
+                "maxItems": 0
+              },
+              "problem_attempt_events": {
+                "maxItems": 0
+              },
+              "video_view_events": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "observed_evidence": {
+            "anyOf": [
+              {
+                "properties": {
+                  "text_events": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "problem_attempt_events": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "video_view_events": {
+                    "minItems": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+# Results: ignore non-core outputs, heavy row dumps, logs, and slide decks by default;
+# track only core formal experiment configs, metrics, summaries, and input manifests.
+/results/*
+!/results/README.md
+
+# Core RQ1/RQ2: formal 5-round v8 preparation configs & measured summaries
+!/results/pr6_preparation/
+/results/pr6_preparation/*
+!/results/pr6_preparation/*_async_5x_*/
+!/results/pr6_preparation/*_source_*/
+!/results/pr6_preparation/qwen38_awq_unified_20261008/
+!/results/pr6_preparation/nemotron35_model_20261013/
+
+# Core RQ3: W1 prompt-injection robustness formal summaries, metrics & matched input manifests
+!/results/rq3_paper_20261104_reuse/
+/results/rq3_paper_20261104_reuse/**/generation_templates.jsonl
+/results/rq3_paper_20261104_reuse/**/robustness_pairs.jsonl
+/results/rq3_paper_20261104_reuse/**/eligibility_and_failures.jsonl
+/results/rq3_paper_20261104_reuse/**/paired_effects.jsonl
+
+# Core RQ3: Stage 1 / Stage 2 mechanism audit
+!/results/rq3_stage1_stage2_audit_20261110/
+
+# Heavy runtime / slot / cache directories anywhere
+**/slots/
+**/spill/
+**/raw_download/
+
+# Generated caches & local agent/indexing state
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+/.agents/
+/.claude/
+/.codex/
+/.codegraph/
+/.codegraph-tools/
+/AGENTS.md
+/README_CODEGRAPH.md
+/codegraph.json
+
+# Editor / local noise
+*.swp
+.idea/
+.vscode/
+
+# Local datasets, annotation materials and gold references
+/data/
+
+# Design documents and notes stay local
+/doc/
+
+# Version source even with older local exclude rules
+!/learner_profiling/annotation.py
+!/learner_profiling/gold_freeze.py
+
+# Local credentials
+/.aws/
+/.ssh/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary backup files
+**/*.bak
+**/*.orig

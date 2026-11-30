@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# FLASHINFER_NVCC for FlashInfer 0.7 JIT on DICC A100 nodes. Their driver 535 (CUDA 12.2) cannot
+# load fatbins built with --compress-mode=size, which FlashInfer 0.7 adds to every JIT module;
+# nvcc 12.9 output without it loads and FlashInfer 0.7.1's FP8 kernels at Gemma 4 shapes match a
+# float32 reference (diagnosis job 484901). Drop only that flag; pass everything else unchanged.
+set -euo pipefail
+: "${CUDA_HOME:?CUDA_HOME must name the real CUDA toolkit}"
+args=()
+for arg in "$@"; do
+  if [[ "$arg" == "--compress-mode=size" ]]; then
+    if [[ -n "${FLASHINFER_NVCC_STRIP_LOG:-}" ]]; then echo stripped >> "$FLASHINFER_NVCC_STRIP_LOG"; fi
+    continue
+  fi
+  args+=("$arg")
+done
+exec "$CUDA_HOME/bin/nvcc" "${args[@]}"

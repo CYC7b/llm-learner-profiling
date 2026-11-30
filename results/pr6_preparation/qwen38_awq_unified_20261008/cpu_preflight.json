@@ -1,0 +1,1 @@
+{"gpu_validated": false, "kv_cache_dtype": "fp8_e5m2", "max_num_batched_tokens": 8192, "max_num_seqs": 1, "max_tokens": 49152, "mode_grammars_compiled": true, "model": "qwen3.8-27b-awq-int4", "passed": true, "quantization": "compressed-tensors", "rows": [{"input_tokens": 17168, "slot": "DY001_W1"}, {"input_tokens": 18284, "slot": "DY001_W2"}], "thinking_token_budget": 16384}

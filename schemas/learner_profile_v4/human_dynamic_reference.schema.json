@@ -1,0 +1,484 @@
+{
+  "$defs": {
+    "annotationMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "enum": [
+            "slot_not_yet_annotated",
+            "pending_human_review",
+            "human_reviewed_two_week_annotation",
+            "human_adjudicated_two_week_annotation"
+          ]
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rubric_version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance",
+        "rubric_version",
+        "reviewed_at"
+      ],
+      "type": "object"
+    },
+    "humanFinal": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_sufficiency": {
+          "enum": [
+            "sufficient",
+            "partial",
+            "insufficient"
+          ]
+        },
+        "labels": {
+          "$ref": "#/$defs/labelSet"
+        },
+        "notes": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "labels",
+        "evidence_sufficiency"
+      ],
+      "type": "object"
+    },
+    "labelSet": {
+      "additionalProperties": false,
+      "properties": {
+        "engagement": {
+          "$ref": "human_reference_profile_v1.schema.json#/$defs/engagement"
+        },
+        "knowledge_weakness": {
+          "$ref": "human_reference_profile_v1.schema.json#/$defs/knowledgeWeakness"
+        },
+        "kw_update_records": {
+          "items": {
+            "$ref": "human_reference_profile_v1.schema.json#/$defs/kwUpdateRecord"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "mastery": {
+          "$ref": "human_reference_profile_v1.schema.json#/$defs/mastery"
+        }
+      },
+      "required": [
+        "engagement",
+        "mastery",
+        "knowledge_weakness",
+        "kw_update_records"
+      ],
+      "type": "object"
+    },
+    "stage1Baseline": {
+      "additionalProperties": false,
+      "description": "Spec 8.1: printed statistics and mechanical baselines only. No Stage 2 human conclusion belongs here.",
+      "properties": {
+        "engagement_basis": {
+          "additionalProperties": false,
+          "properties": {
+            "A": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "B": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "L": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "S": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "baseline_levels": {
+              "description": "Spec 4.1 records a non-unique baseline as it is instead of forcing one band.",
+              "items": {
+                "enum": [
+                  "very_low",
+                  "low",
+                  "moderate",
+                  "high",
+                  "very_high",
+                  "insufficient_evidence"
+                ]
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "channel": {
+              "description": "Rubric 2w v2 §1: which channel carries the baseline. `behaviour` means S=0, so the band comes from active days and non-text volume.",
+              "enum": [
+                "text",
+                "behaviour"
+              ]
+            },
+            "unique_problem_count": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "usable_text_count": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "watched_seconds": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "A",
+            "B",
+            "S",
+            "L",
+            "usable_text_count",
+            "unique_problem_count",
+            "watched_seconds",
+            "channel",
+            "baseline_levels"
+          ],
+          "type": "object"
+        },
+        "history_singleton_errors": {
+          "description": "Spec 5.1: a single earlier error that formed no candidate is still printed, so cross-week 1+1 stays visible.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "error_event_refs": {
+                "allOf": [
+                  {
+                    "$ref": "observation_evidence.schema.json#/$defs/eventRefs"
+                  },
+                  {
+                    "minItems": 1
+                  }
+                ]
+              },
+              "item_id": {
+                "oneOf": [
+                  {
+                    "$ref": "concept_catalogue.schema.json#/$defs/itemId"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "item_id",
+              "error_event_refs"
+            ],
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "kw_chapter_candidates": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "error_event_refs": {
+                "allOf": [
+                  {
+                    "$ref": "observation_evidence.schema.json#/$defs/eventRefs"
+                  },
+                  {
+                    "minItems": 2
+                  }
+                ]
+              },
+              "item_id": {
+                "$ref": "concept_catalogue.schema.json#/$defs/itemId"
+              },
+              "label_text": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "item_id",
+              "label_text",
+              "error_event_refs"
+            ],
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "mastery_basis": {
+          "additionalProperties": false,
+          "properties": {
+            "baseline_level": {
+              "enum": [
+                "low",
+                "moderate",
+                "high",
+                "insufficient_evidence"
+              ]
+            },
+            "problem_accuracy": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unique_problem_count": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "unique_problem_count",
+            "problem_accuracy",
+            "baseline_level"
+          ],
+          "type": "object"
+        },
+        "previous_human_state": {
+          "description": "Spec 8.2: the frozen human G1 state shown while annotating W2. It never enters a model request.",
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "active_item_ids": {
+                  "items": {
+                    "$ref": "concept_catalogue.schema.json#/$defs/itemId"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "annotation_item": {
+                  "$ref": "observation_evidence.schema.json#/$defs/annotationItem"
+                },
+                "engagement_level": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "mastery_level": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "annotation_item",
+                "engagement_level",
+                "mastery_level",
+                "active_item_ids"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unmapped_error_events": {
+          "$ref": "observation_evidence.schema.json#/$defs/eventRefs",
+          "description": "Spec 5.1: a shared missing location is not a shared chapter or concept candidate."
+        }
+      },
+      "required": [
+        "engagement_basis",
+        "mastery_basis",
+        "kw_chapter_candidates",
+        "history_singleton_errors",
+        "unmapped_error_events",
+        "previous_human_state"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://dissertation.local/schemas/learner_profile_v4/human_dynamic_reference.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "observation_status": {
+            "const": "coverage_unknown"
+          }
+        },
+        "required": [
+          "observation_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "review_status": {
+            "const": "pending_source_coverage"
+          }
+        }
+      }
+    },
+    {
+      "else": {
+        "properties": {
+          "annotation_metadata": {
+            "properties": {
+              "provenance": {
+                "enum": [
+                  "slot_not_yet_annotated",
+                  "pending_human_review"
+                ]
+              },
+              "reviewed_at": {
+                "type": "null"
+              }
+            }
+          },
+          "human_final": {
+            "description": "Spec 8.1 and 8.4: the final columns stay empty until a real human review is recorded.",
+            "type": "null"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "review_status": {
+            "const": "accepted"
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "annotation_metadata": {
+            "properties": {
+              "provenance": {
+                "enum": [
+                  "human_reviewed_two_week_annotation",
+                  "human_adjudicated_two_week_annotation"
+                ]
+              },
+              "reviewed_at": {
+                "format": "date-time",
+                "type": "string"
+              }
+            }
+          },
+          "human_final": {
+            "$ref": "#/$defs/humanFinal"
+          },
+          "observation_status": {
+            "$ref": "observation_evidence.schema.json#/$defs/observedStatus"
+          }
+        }
+      }
+    },
+    {
+      "else": {
+        "properties": {
+          "annotation_item": {
+            "pattern": "_W2$"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "update_index": {
+            "const": 1
+          }
+        },
+        "required": [
+          "update_index"
+        ]
+      },
+      "then": {
+        "properties": {
+          "annotation_item": {
+            "pattern": "_W1$"
+          },
+          "stage1_baseline": {
+            "properties": {
+              "history_singleton_errors": {
+                "maxItems": 0
+              },
+              "previous_human_state": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "Spec 8: one record per planned timepoint. The Stage 2 final columns start empty, a Stage 1 deterministic rule baseline is stored separately, and only a recorded item-level human review may carry accepted.",
+  "properties": {
+    "annotation_item": {
+      "$ref": "observation_evidence.schema.json#/$defs/annotationItem"
+    },
+    "annotation_metadata": {
+      "$ref": "#/$defs/annotationMetadata"
+    },
+    "human_final": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/humanFinal"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observation_status": {
+      "$ref": "observation_evidence.schema.json#/$defs/observationStatus"
+    },
+    "profile_scope": {
+      "$ref": "learner_profile_v4.schema.json#/$defs/dynamicScope"
+    },
+    "review_status": {
+      "enum": [
+        "pending_source_coverage",
+        "pending_human_review",
+        "accepted"
+      ]
+    },
+    "schema_version": {
+      "const": "human_dynamic_reference"
+    },
+    "sequence_id": {
+      "$ref": "observation_evidence.schema.json#/$defs/sequenceId"
+    },
+    "stage1_baseline": {
+      "$ref": "#/$defs/stage1Baseline"
+    },
+    "update_index": {
+      "$ref": "observation_evidence.schema.json#/$defs/updateIndex"
+    }
+  },
+  "required": [
+    "schema_version",
+    "annotation_item",
+    "sequence_id",
+    "update_index",
+    "profile_scope",
+    "observation_status",
+    "review_status",
+    "stage1_baseline",
+    "human_final",
+    "annotation_metadata"
+  ],
+  "title": "Two-week human reference slot: placeholder, Stage 1 baseline or accepted",
+  "type": "object"
+}

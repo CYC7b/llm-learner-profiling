@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dissertation.local/schemas/learner_profile_v4/observation_evidence.schema.json",
+  "title": "Shared v4 sequence identity, source keys and one-week observation",
+  "description": "Definitions reused by the availability placeholder, the runnable input, the profile output and the reference contract. This file is never validated on its own; it declares no root type.",
+  "$defs": {
+    "sequenceId": {
+      "type": "string",
+      "pattern": "^DY[0-9]{3}$"
+    },
+    "annotationItem": {
+      "type": "string",
+      "pattern": "^DY[0-9]{3}_W[12]$"
+    },
+    "updateIndex": {
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "conditionId": {
+      "enum": [
+        "dynamic_llm",
+        "stateless_llm",
+        "history_rebuild_llm",
+        "stage1_rules"
+      ]
+    },
+    "updateMode": {
+      "enum": [
+        "initial",
+        "state_inheritance",
+        "history_reconstruction",
+        "stateless",
+        "raw_history_rebuild"
+      ]
+    },
+    "observationStatus": {
+      "enum": [
+        "observed_nonempty",
+        "observed_empty",
+        "coverage_unknown"
+      ]
+    },
+    "observedStatus": {
+      "enum": [
+        "observed_nonempty",
+        "observed_empty"
+      ]
+    },
+    "eventRef": {
+      "description": "Spec 3.2 locates every reference by (window_id, event_id); a bare event_id cannot be time-scoped.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "window_id",
+        "event_id"
+      ],
+      "properties": {
+        "window_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "eventRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/eventRef"
+      },
+      "uniqueItems": true
+    },
+    "profileScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "learner_id",
+        "course_id",
+        "window_id",
+        "window_start",
+        "window_end"
+      ],
+      "properties": {
+        "learner_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "course_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "window_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "window_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "window_end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "textEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "source_event_key",
+        "event_type",
+        "event_time",
+        "text",
+        "concept_ids",
+        "character_count",
+        "usable_text"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_event_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_type": {
+          "enum": [
+            "comment",
+            "reply"
+          ]
+        },
+        "event_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "text": {
+          "type": "string"
+        },
+        "concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "parent_comment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "character_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "usable_text": {
+          "type": "boolean"
+        }
+      }
+    },
+    "problemMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "exercise_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string"
+        },
+        "location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "problemEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "source_event_key",
+        "event_time",
+        "problem_id",
+        "is_correct",
+        "attempts",
+        "score",
+        "concept_ids"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_event_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "problem_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_correct": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "problem_metadata": {
+          "$ref": "#/$defs/problemMetadata"
+        }
+      }
+    },
+    "videoEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "source_event_key",
+        "event_time",
+        "video_id",
+        "segment_count",
+        "watched_seconds"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_event_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "video_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "segment_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "watched_seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text_events",
+        "problem_attempt_events",
+        "video_view_events"
+      ],
+      "properties": {
+        "text_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/textEvent"
+          }
+        },
+        "problem_attempt_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/problemEvent"
+          }
+        },
+        "video_view_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/videoEvent"
+          }
+        }
+      }
+    },
+    "windowStatistics": {
+      "description": "One 7-day window only. Spec 4.2: accuracy is correct events over events, never attempt-weighted, and null when the window has no attempt.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_counts",
+        "text_event_count",
+        "text_character_count",
+        "problem_attempt_count",
+        "correct_problem_attempt_count",
+        "unique_problem_count",
+        "problem_accuracy",
+        "video_view_event_count",
+        "video_segment_count",
+        "watched_seconds",
+        "text_active_days",
+        "all_event_active_days",
+        "usable_text_count",
+        "substantive_text_count",
+        "substantive_mean_characters"
+      ],
+      "properties": {
+        "event_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "comment": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reply": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "problem_attempt": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "video_view": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "text_event_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text_character_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "problem_attempt_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "correct_problem_attempt_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_problem_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "problem_accuracy": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "video_view_event_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "video_segment_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "watched_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "text_active_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "all_event_active_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "usable_text_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "substantive_text_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "substantive_mean_characters": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "problem_attempt_count"
+            ],
+            "properties": {
+              "problem_attempt_count": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "problem_accuracy": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "problem_accuracy": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "observedWindow": {
+      "description": "One recovered 7-day observation. A coverage_unknown week cannot appear here; it stays a placeholder until its source is restored.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "window_id",
+        "window_start",
+        "window_end",
+        "as_of_time",
+        "observation_status",
+        "observed_evidence",
+        "deterministic_statistics"
+      ],
+      "properties": {
+        "window_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "window_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "window_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "as_of_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "observation_status": {
+          "$ref": "#/$defs/observedStatus"
+        },
+        "observed_evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "deterministic_statistics": {
+          "$ref": "#/$defs/windowStatistics"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "observation_status"
+            ],
+            "properties": {
+              "observation_status": {
+                "const": "observed_empty"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "observed_evidence": {
+                "properties": {
+                  "text_events": {
+                    "maxItems": 0
+                  },
+                  "problem_attempt_events": {
+                    "maxItems": 0
+                  },
+                  "video_view_events": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "observed_evidence": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "text_events": {
+                        "minItems": 1
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "problem_attempt_events": {
+                        "minItems": 1
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "video_view_events": {
+                        "minItems": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

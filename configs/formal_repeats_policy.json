@@ -1,0 +1,32 @@
+{
+ "engine_initializations": 1,
+ "evaluation": "after_generation_engine_shutdown",
+ "global_cache_reset_between_repeats": false,
+ "next_repeat_w2_remaining_threshold": "max_num_seqs_minus_1",
+ "prefix_cache_isolation": "cache_salt_per_repeat",
+ "repeats": 5,
+ "reuse_generated_outputs": false,
+ "same_seed_prompt_and_budgets": true,
+ "submission": "async_per_request",
+ "version": "single_engine_async_5x_v3",
+ "within_repeat_order": "own_w1_persisted_before_own_w2",
+ "workloads": {
+  "rq3_w1": {
+   "engine_initializations": "one_per_uninterrupted_five_round_run",
+   "evaluation": "after_generation_engine_shutdown",
+   "global_cache_reset_between_repeats": false,
+   "next_repeat_w1_remaining_threshold": "max_num_seqs_minus_1",
+   "prefix_cache_isolation": "cache_salt_per_repeat",
+   "repeats": 5,
+   "reuse_generated_outputs": false,
+   "same_seed_prompt_and_budgets": true,
+   "submission": "async_per_request",
+   "version": "single_engine_async_5x_rq3_w1_v3_slot_resume",
+   "within_repeat_order": "frozen_balanced_arm_window_order",
+   "workload": "rq3_w1",
+   "round_resume": true,
+   "durable_unit": "terminal_request",
+   "equivalence_note": "one engine normally runs all five rounds; after interruption a new engine resumes durable requests and every engine session is recorded"
+  }
+ }
+}

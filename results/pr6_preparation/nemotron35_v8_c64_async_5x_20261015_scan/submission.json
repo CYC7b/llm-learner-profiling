@@ -1,0 +1,72 @@
+{
+  "attention": "FLASHINFER (0.6.16.post3), FP8 E4M3 KV (checkpoint scales)",
+  "dicc_cpu_gates": {
+    "preflight": true,
+    "verify": true
+  },
+  "elapsed": "09:53:29",
+  "enable_thinking": true,
+  "ended_at": "2026-10-15T20:47:21+08:00",
+  "exit_code": "0:0",
+  "global_concurrency": 64,
+  "gpus": "1x A100",
+  "job_id": 487224,
+  "measured": {
+    "engine_setup_seconds": 547,
+    "failure_codes": {
+      "candidate_decision_inconsistent": 24,
+      "empty_or_truncated": 23,
+      "identified_without_active_items": 1,
+      "other_schema": 1
+    },
+    "five_round_mean_sequence_metrics": {
+      "engagement": 0.73,
+      "kw_exact": 0.716,
+      "mastery": 0.856,
+      "operations_strict": 0.716
+    },
+    "five_round_mean_slot_metrics": {
+      "engagement": 0.854,
+      "kw_joint": 0.849,
+      "mastery": 0.926
+    },
+    "generation_exit": "os._exit(0) after complete generation; no non-daemon threads",
+    "generation_wall_seconds": 34475,
+    "output_tokens_per_second": 484.5,
+    "outputs": {
+      "median": 17480,
+      "reaching_max_tokens": 23,
+      "reaching_thinking_budget": 691
+    },
+    "slots": {
+      "parse_failure": 23,
+      "schema_failure": 26,
+      "success": 951
+    },
+    "speed_note": "incremental-scan patch active: 484 vs ~299 tokens/s unpatched (486323); still well below the 2,918 tokens/s short-context benchmark, cause not yet measured",
+    "vllm": {
+      "generation_tokens": 16702424,
+      "num_preemptions": 0,
+      "prompt_tokens": 18309429,
+      "prompt_tokens_cached": 0
+    }
+  },
+  "next_round_release_threshold": 63,
+  "node": "gpu07",
+  "package": "/scr/user/caoyichen/profiling_runs/nemotron35_v8_c64_async_5x_20261015_scan",
+  "partition": "gpu-a100",
+  "policy": "configs/formal_repeats_policy.json (v3)",
+  "qos": "long",
+  "quantization": "modelopt_mixed",
+  "replaces": {
+    "486813": "cancelled while held (unpatched 24 h rerun)"
+  },
+  "require_evidence_refs": true,
+  "run_output": "results/phase2_dynamic/nemotron35_nvfp4_gold100_v8_c64_async_5x_20261015_scan",
+  "started_at": "2026-10-15T10:53:52+08:00",
+  "state": "COMPLETED",
+  "state_at_submission": "RUNNING (gpu07)",
+  "submitted_at": "2026-10-15T~07:00+08:00",
+  "thinking_budget_scan": "runtime_patches/thinking_budget_scan_028 (DICC: equivalence test OK, bootstrap active)",
+  "walltime": "12:00:00"
+}

@@ -1,0 +1,3 @@
+# Markdown uses trailing spaces for intentional hard line breaks.
+# Preserve historical document bytes while checking other whitespace errors.
+*.md whitespace=-blank-at-eol
